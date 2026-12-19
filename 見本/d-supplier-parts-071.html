@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>仕入部品・単価履歴 P0001 - 電気部品 在庫管理(テスト)</title>
+  <link rel="stylesheet" href="style.css">
+<style>input,select,textarea,button:not(.close),label{pointer-events:none}.mihon{background:#fff3cd;border-bottom:1px solid #e0a800;padding:6px 16px;font-size:14px;text-align:center}.mihon a{margin-right:16px;font-weight:700}</style></head>
+<body><div class="mihon"><a href="#" data-mihon-back="">← 前の画面に戻る</a>これは見るだけの見本です。画面の移動だけできます。データはすべて架空のサンプルです。</div>
+<header class="top">
+  <a class="brand" href="menu.html">電気部品 在庫管理 <span class="badge">テスト</span></a>
+  
+  <nav><a href="menu.html">メニュー</a><div class="dd"><span class="ddlabel" tabindex="0">発注</span><div class="ddmenu"><a href="order-candidates.html">S10 発注(S11 発注予定一覧)</a><a href="orders.html">S12 発注照会・発注確定</a><a href="cancellations.html">S13 打ち切り申請・承認</a></div></div><div class="dd"><span class="ddlabel" tabindex="0">入出庫</span><div class="ddmenu"><a href="receipts.html">S20 入庫予定一覧・入庫登録</a><a href="receipt-history.html">S21 入庫照会(S22 返品登録)</a><a href="issues.html">S30 出庫処理</a><a href="transfers.html">S31 移動処理</a><a href="disposals.html">S32 廃棄処理</a><a href="stock-history.html">S33 出庫・移動・廃棄照会</a></div></div><div class="dd"><span class="ddlabel" tabindex="0">帳票</span><div class="ddmenu"><a href="stock.html">S40 在庫照会(S41 入出庫履歴)</a><a href="receipt-summary.html">S42 入庫集計</a><a href="issue-summary.html">S43 出庫集計</a></div></div><div class="dd"><span class="ddlabel" tabindex="0">マスター</span><div class="ddmenu"><a href="parts.html">S50 部品マスター</a><a href="supplier-parts.html">S51 仕入部品マスター</a><a href="suppliers.html">S52 仕入先マスター</a><a href="exchange-rates.html">S53 為替マスター</a><a href="places-warehouses.html">S54 倉庫・出庫先(工場)マスター</a><a href="employees.html">S55 社員マスター</a><a href="categories-packages.html">S56 区分マスター</a></div></div><div class="dd"><span class="ddlabel" tabindex="0">その他</span><div class="ddmenu"><a href="import.html">S57 CSV一括取込</a><a href="mails.html">S58 メール送信ログ</a></div></div></nav>
+  <form class="logout"><span>佐藤 健一</span><button type="button" tabindex="-1">ログアウト</button></form>
+  
+</header>
+<main>
+  
+  
+
+<div class="s51" data-popup-sel="P0001">
+<h1 style="margin-bottom: 8px;">S51 仕入部品・単価履歴</h1>
+
+<div class="toolbar s51head">
+  
+  <span style="font-size: 18px;">P0001　抵抗器 1kΩ 1/10W</span><span class="muted">1kΩ 1/10W</span>
+  <span class="spacer"></span>
+  <a class="btn" title="見本では開けません">一覧へ戻る</a>
+  <a class="btn" title="見本では開けません">仕入先を追加</a>
+</div>
+
+<table class="grid">
+  <thead><tr><th>仕入先コード</th><th>仕入先名</th><th>部品コード</th><th>名称</th><th class="num">最低発注数</th><th class="num">リードタイム</th><th>通貨</th><th class="num">今の単価</th></tr></thead>
+  <tbody>
+  
+    <tr class=" current">
+      <td><a title="見本では開けません">SUP001</a></td>
+      <td>見本仕入先01</td>
+      <td>SUP001-P0001</td><td>抵抗器 1kΩ 1/10W</td>
+      <td class="num">3 ケース</td><td class="num">5 日</td>
+      <td>円</td>
+      <td class="num"><a title="見本では開けません">¥30,161.56</a></td>
+    </tr>
+  
+    <tr class="">
+      <td><a title="見本では開けません">SUP002</a></td>
+      <td>見本仕入先02</td>
+      <td>—</td><td>—</td>
+      <td class="num">1 ケース</td><td class="num">22 日</td>
+      <td>円</td>
+      <td class="num"><a title="見本では開けません">¥300.00</a></td>
+    </tr>
+  
+  </tbody>
+</table>
+
+
+<section class="s51panel">
+  <div class="toolbar">
+    <h2>単価履歴　SUP001 見本仕入先01</h2>
+    <span class="spacer"></span>
+    <a class="btn" title="見本では開けません">単価を追加</a>
+  </div>
+  <table class="grid">
+    <thead><tr><th>単価適用日</th><th class="num">ケース単価</th><th>状態</th><th></th></tr></thead>
+    <tbody>
+    
+      <tr>
+        <td>2026/11/01</td>
+        <td class="num">¥30,161.56</td>
+        <td>適用中</td>
+        <td class="ops">
+          
+          <a title="見本では開けません">修正</a>
+          <form>
+            <button type="button" class="linkbtn" tabindex="-1">削除</button>
+          </form>
+          
+        </td>
+      </tr>
+    
+      <tr>
+        <td>2026/04/01</td>
+        <td class="num">¥28,454.30</td>
+        <td>　入庫で使用済み</td>
+        <td class="ops">
+          
+        </td>
+      </tr>
+    
+    </tbody>
+  </table>
+
+  
+</section>
+
+
+
+</div>
+
+</main>
+
+
+
+
+<script src="mihon.js"></script></body></html>

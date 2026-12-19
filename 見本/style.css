@@ -1,0 +1,219 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: OhmFix, "Yu Gothic UI", "Meiryo", sans-serif; background: #f3f5f8; color: #1f2933; }
+header.top { display: flex; align-items: center; gap: 24px; padding: 10px 24px; background: #1d3557; color: #fff; }
+header.top a { color: #fff; text-decoration: none; }
+.brand { font-weight: 700; font-size: 18px; }
+.badge { background: #e9c46a; color: #1d3557; border-radius: 4px; padding: 1px 6px; font-size: 12px; margin-left: 6px; }
+header.top nav { display: flex; gap: 16px; flex: 1; }
+.logout { display: flex; gap: 10px; align-items: center; margin: 0; }
+.logout button { background: transparent; color: #fff; border: 1px solid #8fa3c0; border-radius: 4px; padding: 4px 10px; cursor: pointer; }
+main { max-width: 1100px; margin: 24px auto; padding: 0 16px; }
+h1 { font-size: 22px; margin: 0 0 16px; }
+h2 { font-size: 16px; margin: 0 0 10px; }
+.card { background: #fff; border: 1px solid #d9e0e8; border-radius: 8px; padding: 16px 20px; margin-bottom: 16px; }
+.card.narrow { max-width: 420px; margin: 60px auto; }
+.flash { background: #e3f4e8; border: 1px solid #9bd3ac; padding: 10px 14px; border-radius: 6px; margin-bottom: 16px; }
+.error-box { background: #fdeaea; border: 1px solid #e29a9a; padding: 10px 14px; border-radius: 6px; margin-bottom: 12px; }
+label { display: block; margin-bottom: 14px; font-weight: 600; }
+label small { font-weight: 400; color: #5b6b7c; margin-left: 6px; }
+input, select { display: block; width: 100%; max-width: 420px; padding: 7px 9px; margin-top: 4px; border: 1px solid #b8c3cf; border-radius: 4px; font-size: 15px; }
+input[type=checkbox] { display: inline; width: auto; margin-right: 6px; }
+label.check { font-weight: 600; }
+.readonly, input[readonly] { background: #eceff3; color: #5b6b7c; }
+.field-msg { color: #b3261e; font-size: 13px; font-weight: 400; min-height: 1em; margin-top: 3px; }
+button, .btn { display: inline-block; padding: 7px 16px; border: 1px solid #8fa0b3; background: #fff; color: #1f2933; border-radius: 4px; font-size: 14px; cursor: pointer; text-decoration: none; }
+.primary { background: #1d3557; color: #fff; border-color: #1d3557; }
+.actions { display: flex; gap: 10px; margin-top: 8px; }
+.searchbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
+.searchbar input { margin-top: 0; width: 280px; } .searchbar select { margin-top: 0; width: 120px; }
+.spacer { flex: 1; }
+.muted { color: #5b6b7c; }
+table.grid { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #d9e0e8; }
+.grid th, .grid td { padding: 7px 10px; border-bottom: 1px solid #e6ebf1; text-align: left; font-size: 14px; }
+.grid th { background: #e8edf3; }
+.num { text-align: right !important; }
+.low { color: #b3261e; font-weight: 700; }
+tr.inactive { color: #8a97a5; background: #fafbfc; }
+.pager { display: flex; gap: 14px; margin-top: 12px; align-items: center; }
+.counts { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.count { background: #fff; border: 1px solid #d9e0e8; border-radius: 8px; padding: 10px 16px; min-width: 150px; }
+.count b { display: block; font-size: 28px; color: #1d3557; }
+.count span { font-size: 13px; color: #5b6b7c; }
+.menu-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 6px 16px; }
+.soon { color: #98a4b1; } .soon small { margin-left: 8px; font-size: 11px; background: #eceff3; border-radius: 3px; padding: 1px 5px; }
+
+/* ---- S50 一覧: 行間をつめる・タイトル行固定・選択行 ---- */
+.grid th, .grid td { padding: 2px 10px; line-height: 1.3; }
+.gridwrap { max-height: 68vh; overflow: auto; border: 1px solid #d9e0e8; background: #fff; }
+.gridwrap table.grid { border: 0; }
+.gridwrap .grid th { position: sticky; top: 0; z-index: 2; box-shadow: 0 1px 0 #b8c3cf; }
+.grid th a.sort { color: inherit; white-space: nowrap; text-decoration: underline; }
+table.selectable tbody tr { cursor: pointer; }
+table.selectable tbody tr:hover { background: #eef4fb; }
+table.selectable tbody tr.selected, table.selectable tbody tr.selected:hover { background: #ffe9a8; outline: 2px solid #e0a800; outline-offset: -2px; }
+.toolbar { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-bottom: 8px; }
+.toolbar form.inline { display: flex; align-items: center; gap: 6px; margin: 0; }
+.toolbar input, .toolbar select { margin: 0; max-width: none; width: auto; padding: 5px 8px; font-size: 14px; }
+.toolbar input.qbox { width: 260px; }
+.toolbar input.pg { width: 4.5em; }
+.toolbar .rng { display: none; align-items: center; gap: 4px; font-size: 14px; }
+.toolbar .rng.on { display: inline-flex; }
+
+/* ---- 登録・修正: ラベルは左、入力欄の左端をそろえる ---- */
+.formgrid .frow { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 14px; }
+.formgrid .frow > label, .formgrid .frow > .lbl { flex: 0 0 170px; width: 170px; margin: 0; padding-top: 8px; text-align: right; }
+.formgrid .field { position: relative; flex: 1; display: flex; flex-wrap: wrap; align-items: center; column-gap: 10px; }
+/* エラーは入力欄の右側に出す。空のときは場所を取らない */
+.formgrid .field-msg { margin: 0; min-height: 0; }
+.formgrid .field-msg:empty { display: none; }
+.formgrid input, .formgrid select { max-width: none; margin-top: 0; }
+.formgrid input[type=checkbox] { display: inline-block; width: 20px; height: 20px; margin-top: 6px; }
+.formgrid input.num { text-align: right; }
+.formgrid .actions { margin-top: 0; }
+.tip { display: none; position: absolute; left: 0; bottom: 100%; margin-bottom: 4px; z-index: 5; background: #1f2933; color: #fff; font-size: 12px; font-weight: 400; padding: 5px 9px; border-radius: 5px; white-space: nowrap; pointer-events: none; }
+.tip::after { content: ""; position: absolute; left: 14px; top: 100%; border: 5px solid transparent; border-top-color: #1f2933; }
+.field:hover .tip, .field:focus-within .tip { display: block; }
+
+/* 上の青い帯の項目名は縦に折り返さない */
+header.top { flex-wrap: wrap; }
+header.top a, header.top .logout { white-space: nowrap; }
+
+/* ---- S10 発注候補・S11 発注入力 ---- */
+.grid tr.head.selected { background: #ffe9a8; }
+.grid tr.detail > td { background: #f7f9fc; padding: 8px 10px; }
+table.sub { border-collapse: collapse; background: #fff; border: 1px solid #d9e0e8; margin-bottom: 6px; }
+.grid table.sub th, .grid table.sub td { position: static; box-shadow: none; padding: 3px 12px; font-size: 13px; }
+.cellrow { display: flex; align-items: center; gap: 10px; margin-top: 4px; }
+.cellrow > span:first-child { width: 9em; text-align: right; font-size: 13px; }
+.cellrow input, .grid td input, .headrow input { margin-top: 0; }
+.cellrow .field-msg { margin: 0; }
+.grid td input[type=radio] { display: inline; width: auto; }
+.grid td input.num, .cellrow input.num { text-align: right; }
+.grid button, .grid .btn { padding: 1px 8px; font-size: 13px; }
+table.lines td { vertical-align: top; padding-top: 4px; padding-bottom: 4px; }
+table.lines .field-msg:empty { display: none; }
+.headrow { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 24px; }
+.headrow label { margin: 0; }
+.headrow span > b { display: block; font-size: 15px; }
+textarea { display: block; width: 100%; max-width: 640px; padding: 7px 9px; margin-top: 4px; border: 1px solid #b8c3cf; border-radius: 4px; font: inherit; font-weight: 400; }
+.toolbar label.radio { display: inline-flex; align-items: center; gap: 4px; margin: 0; white-space: nowrap; }
+.toolbar label.radio input { width: auto; margin: 0; }
+table.plan tbody tr:hover { background: #eef4fb; }
+table.plan td.ops { white-space: nowrap; }
+
+/* 項目が増えたので、入りきらないときは 2 段にする */
+header.top nav { flex-wrap: wrap; row-gap: 4px; }
+/* S12 発注照会・発注確定 */
+main:has(#orderwrap) { max-width: 1280px; }
+.grid tr.current { background: #ffe9a8; }
+.steps { list-style: none; margin: 0 0 10px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; font-size: 12px; }
+.steps li { padding: 4px 12px; border-radius: 999px; border: 1px solid #d9e0e8; color: #8a97a5; }
+.steps li.done { background: #e8edf3; color: #1f2933; }
+.status { font-size: 13px; font-weight: 700; background: #fff4db; color: #7a4b00; border-radius: 4px; padding: 2px 8px; }
+button.danger { color: #b3261e; border-color: #e29a9a; }
+button:disabled { opacity: .4; cursor: default; }
+/* 詳細の中央の窓 */
+dialog.popup { width: 900px; max-width: 95vw; max-height: 90vh; overflow: auto; margin: auto; color: #1f2933; }
+/* 明細の表だけをスクロールさせ、番号とボタンは見えたままにする(画面が低いときは窓全体もスクロール) */
+dialog.popup[open] { display: flex; flex-direction: column; }
+dialog.popup > * { flex-shrink: 0; }
+dialog.popup > .linesbox { flex-shrink: 1; min-height: 130px; max-height: 172px; overflow: auto; border: 1px solid #d9e0e8; }
+.linesbox table.grid { border: 0; }
+.linesbox .grid th { position: sticky; top: 0; z-index: 1; box-shadow: 0 1px 0 #b8c3cf; }
+.mailbox { max-height: 70px; overflow: auto; }
+/* 訂正の入力欄 */
+table.edit .cellrow { margin-top: 0; column-gap: 8px; }
+/* エラーは入力欄の右側。長い文は右側の中で折り返す */
+table.edit .cellrow > span.field-msg { width: 9em; flex: none; text-align: left; font-size: 11px; line-height: 1.3; }
+table.edit .cellrow .field-msg:empty { display: none; }
+table.edit input.qty { width: 5em; }
+table.edit input.date { width: 10.5em; }
+table.edit td > .muted { font-size: 11px; }
+table.edit th { white-space: nowrap; }
+table.edit input.qty, table.edit input.date { padding: 4px 7px; font-size: 14px; }
+dialog.popup > .linesbox:has(table.edit) { max-height: 215px; min-height: 170px; }
+table.edit tr.off td:not(:last-child) { opacity: .4; text-decoration: line-through; }
+dialog.popup::backdrop { background: rgba(20, 30, 45, .45); }
+dialog.popup h2 { padding-right: 40px; }
+dialog.popup h2 .sheetlink { margin-left: 16px; padding: 3px 12px; font-size: 13px; font-weight: 400; }
+dialog.popup .close { position: absolute; top: 8px; right: 14px; font-size: 26px; line-height: 1; color: #5b6b7c; text-decoration: none; }
+
+/* S10 発注画面:横幅を広げ、見出しと仕入先の欄を折り返さない */
+main:has(#candform) { max-width: 1200px; }
+#candform table.grid > thead th { white-space: nowrap; }
+#planlist { white-space: nowrap; }
+.problem { margin-top: 6px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.problem button { padding: 1px 8px; font-size: 13px; }
+/* S10 の部品の窓 */
+dialog.popup.cand { width: 780px; }
+dialog.popup table.sub { width: 100%; margin-bottom: 12px; }
+dialog.popup table.sub th, dialog.popup table.sub td { padding: 4px 10px; font-size: 13px; text-align: left; border-bottom: 1px solid #e6ebf1; }
+dialog.popup table.sub th { background: #e8edf3; white-space: nowrap; }
+dialog.popup input[type=radio] { display: inline; width: auto; margin: 0; }
+dialog.popup.cand .cellrow { margin-top: 8px; }
+dialog.popup.cand > .field-msg:empty { display: none; }
+dialog.popup button.close { border: 0; background: none; padding: 0; }
+dialog.popup .actions { margin-top: 16px; }
+button[hidden] { display: none; } /* button の display 指定より hidden を優先する */
+
+.flash.dismiss { cursor: pointer; }
+
+/* マスター画面の登録・修正の窓 */
+dialog.formpopup h1 { font-size: 16px; margin: 0 0 14px; padding-right: 40px; }
+dialog.formpopup .card { border: 0; padding: 0; margin: 0; }
+dialog.popup.formpopup { width: 1000px; }
+dialog.formpopup section.card { margin-top: 18px; }
+/* S51 の部品の窓。上の表で選んだ行と、下で切り替える場所 */
+.s51head { padding-right: 40px; }
+.s51 tr.current { background: #e8f0fb; }
+.s51panel { border: 1px solid #c3cfdd; background: #e3e9f1; border-radius: 8px; padding: 12px 14px; margin-top: 14px; min-height: 240px; }
+.s51panel .toolbar { margin-bottom: 2px; }
+.s51 > table.grid > thead th { background: #d3dce8; }
+.s51panel h2 { font-size: 15px; font-weight: 400; margin: 0; padding: 0; }
+.s51panel h3 { font-size: 14px; font-weight: 400; margin: 16px 0 10px; border-top: 1px solid #e6ebf1; padding-top: 12px; }
+td.ops { white-space: nowrap; }
+td.ops form { display: inline; margin-left: 16px; }
+button.linkbtn { display: inline; background: none; border: 0; padding: 0; min-width: 0; height: auto; font: inherit; color: #1a4fd0; text-decoration: underline; cursor: pointer; }
+td.ops a, td.ops a:visited { color: #1a4fd0; }
+/* 入力エラーが欄の右側に出る幅を残す */
+dialog.formpopup .formgrid input:not([type=checkbox]) { max-width: 36em; }
+.grid tr.hit td { background: #ffe9a8; }
+
+/* S20 入庫予定一覧・入庫登録(一覧の外の間隔を詰め、コメントは小さい文字。一覧の中の行間は変えない) */
+.s20 h1 { margin: 0 0 2px; }
+.s20 .note { font-size: 12px; color: #5b6b7c; margin: 0 0 6px; }
+.s20 .small { font-size: 11px; line-height: 1.25; }
+.s20 .rtool { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 4px 12px; margin: 0 0 2px; font-size: 13px; }
+.s20 .rtool .f { display: flex; flex-direction: column; gap: 1px; }
+.s20 .rtool .f > span { font-size: 11px; color: #5b6b7c; }
+.s20 .rtool .pair { display: flex; align-items: center; gap: 4px; }
+.s20 .rtool input, .s20 .rtool select, .s20 .rtool button { box-sizing: border-box; height: 28px; margin: 0; padding: 2px 6px; font-size: 13px; width: auto; max-width: none; }
+.s20 .rtool .sep { width: 1px; align-self: stretch; background: #d9e0e8; }
+.s20 .rtool .sum { height: 28px; display: flex; align-items: center; font-size: 13px; }
+.s20 .countline { display: flex; flex-wrap: wrap; align-items: center; column-gap: 20px; margin: 2px 0; }
+.s20 .grid .tight { padding-left: 4px; padding-right: 4px; width: 1%; white-space: nowrap; }
+.s20 .grid .pad4 { padding-left: 4px; padding-right: 4px; }
+.s20 .grid .wide { padding-right: 30px; }   /* 仕入先・部品・予定の間を広げる */
+.s20 table.grid { width: max-content; max-width: 100%; }   /* 列を左に寄せる(表の幅いっぱいに広げない) */
+.s20 .grid .field-msg.prob { white-space: nowrap; font-size: 13px; display: inline-block; min-width: 5.6em; }   /* 未設定の赤字は少し大きく。赤字が出ても列の幅が変わらないよう、場所を空けておく */
+.s20 .qcell { display: flex; align-items: center; gap: 6px; }   /* 赤字は入力欄の右横 */
+.s20 .gridwrap { width: fit-content; max-width: 100%; }        /* 枠を表の幅に合わせる */
+.s20 .grid td input.qty { width: 4.5em; text-align: right; }
+.s20 .grid .field-msg { margin: 0; min-height: 0; }
+.s20 .grid .field-msg:empty { display: none; }
+.s20 .grid .field-msg.prob:empty { display: inline-block; }   /* 赤字が出ていないときも、場所は空けておく */
+.s20 .pager { margin-top: 4px; }
+
+/* 上の帯: カテゴリーにマウスを乗せると一覧が開く(キーボードは Tab で開く) */
+header.top nav { align-items: center; }
+.dd { position: relative; }
+.ddlabel { color: #fff; cursor: default; white-space: nowrap; padding: 6px 4px; display: inline-block; }
+.dd:hover .ddlabel, .dd:focus-within .ddlabel { border-bottom: 2px solid #fff; padding-bottom: 4px; }
+.ddmenu { display: none; position: absolute; left: 0; top: 100%; z-index: 50; min-width: 250px; padding: 6px 0; background: #fff; border-radius: 6px; box-shadow: 0 6px 18px rgba(20, 30, 45, .28); }
+.dd:hover .ddmenu, .dd:focus-within .ddmenu { display: block; }
+header.top .ddmenu a { display: block; padding: 7px 16px; color: #1f2933; font-size: 14px; white-space: nowrap; }
+header.top .ddmenu a:hover { background: #e8f0fb; }
+
+/* 見本用:太字の Ω が別の字に見えるのを防ぐ(Ω だけ別の文字で表示する) */
+@font-face { font-family: OhmFix; font-weight: 100 500; src: local("Segoe UI"), local("Arial"); unicode-range: U+03A9, U+2126; }
+@font-face { font-family: OhmFix; font-weight: 600 900; src: local("Segoe UI Bold"), local("Arial Bold"); unicode-range: U+03A9, U+2126; }

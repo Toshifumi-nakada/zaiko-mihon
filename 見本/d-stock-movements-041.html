@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>入出庫履歴照会 - 電気部品 在庫管理(テスト)</title>
+  <link rel="stylesheet" href="style.css">
+<style>input,select,textarea,button:not(.close),label{pointer-events:none}.mihon{background:#fff3cd;border-bottom:1px solid #e0a800;padding:6px 16px;font-size:14px;text-align:center}.mihon a{margin-right:16px;font-weight:700}</style></head>
+<body><div class="mihon"><a href="#" data-mihon-back="">← 前の画面に戻る</a>これは見るだけの見本です。画面の移動だけできます。データはすべて架空のサンプルです。</div>
+<header class="top">
+  <a class="brand" href="menu.html">電気部品 在庫管理 <span class="badge">テスト</span></a>
+  
+  <nav><a href="menu.html">メニュー</a><div class="dd"><span class="ddlabel" tabindex="0">発注</span><div class="ddmenu"><a href="order-candidates.html">S10 発注(S11 発注予定一覧)</a><a href="orders.html">S12 発注照会・発注確定</a><a href="cancellations.html">S13 打ち切り申請・承認</a></div></div><div class="dd"><span class="ddlabel" tabindex="0">入出庫</span><div class="ddmenu"><a href="receipts.html">S20 入庫予定一覧・入庫登録</a><a href="receipt-history.html">S21 入庫照会(S22 返品登録)</a><a href="issues.html">S30 出庫処理</a><a href="transfers.html">S31 移動処理</a><a href="disposals.html">S32 廃棄処理</a><a href="stock-history.html">S33 出庫・移動・廃棄照会</a></div></div><div class="dd"><span class="ddlabel" tabindex="0">帳票</span><div class="ddmenu"><a href="stock.html">S40 在庫照会(S41 入出庫履歴)</a><a href="receipt-summary.html">S42 入庫集計</a><a href="issue-summary.html">S43 出庫集計</a></div></div><div class="dd"><span class="ddlabel" tabindex="0">マスター</span><div class="ddmenu"><a href="parts.html">S50 部品マスター</a><a href="supplier-parts.html">S51 仕入部品マスター</a><a href="suppliers.html">S52 仕入先マスター</a><a href="exchange-rates.html">S53 為替マスター</a><a href="places-warehouses.html">S54 倉庫・出庫先(工場)マスター</a><a href="employees.html">S55 社員マスター</a><a href="categories-packages.html">S56 区分マスター</a></div></div><div class="dd"><span class="ddlabel" tabindex="0">その他</span><div class="ddmenu"><a href="import.html">S57 CSV一括取込</a><a href="mails.html">S58 メール送信ログ</a></div></div></nav>
+  <form class="logout"><span>佐藤 健一</span><button type="button" tabindex="-1">ログアウト</button></form>
+  
+</header>
+<main>
+  
+  
+<style>
+.s41 .toolbar { row-gap: 4px; margin-bottom: 2px; }
+.s41 .toolbar input:not([type=hidden]):not([type=checkbox]), .s41 .toolbar select, .s41 .toolbar button { box-sizing: border-box; height: 36px; }
+.s41 .toolbar input.pcode { width: 12em; }
+.s41 .grid th, .s41 .grid td { padding-left: 6px; padding-right: 6px; }
+.s41 .grid tr.hl td { background: #fff1a8; }
+.s41 .ok { color: #1d7a3a; }
+.s41 .ng { color: #b3261e; font-weight: 600; }
+.s41 .note { font-size: 12px; color: #5b6b7c; margin: 0 0 4px; }
+</style>
+<div class="s41">
+<h1 style="margin: 0 0 4px;">S41 入出庫履歴照会<a class="btn" href="stock.html" style="margin-left: 16px; font-size: 14px; vertical-align: middle;">戻る</a></h1>
+<p class="note">部品を指定すると、在庫の動きを 1 件ずつ出します。「ケース残・個残」は、倉庫ごとに履歴を最初から足し合わせた値です。</p>
+<div class="toolbar">
+  <form class="inline">
+    <input name="part" value="P0014" placeholder="部品コード" class="pcode" list="partlist" autocomplete="off" tabindex="-1">
+    <datalist id="partlist"><option value="P0001">抵抗器 1kΩ 1/10W</option><option value="P0002">抵抗器 10kΩ 1/10W</option><option value="P0003">抵抗器 100Ω 1/8W</option><option value="P0004">抵抗器 4.7kΩ 1/10W</option><option value="P0005">抵抗器 47kΩ 1/8W</option><option value="P0006">コンデンサ 0.1uF 50V</option><option value="P0007">コンデンサ 10uF 16V</option><option value="P0008">コンデンサ 100pF 50V</option><option value="P0009">コンデンサ 1uF 25V</option><option value="P0010">コンデンサ 220uF 35V</option><option value="P0011">ダイオード 1N4148</option><option value="P0012">ダイオード 1N4007</option><option value="P0013">ダイオード SS14</option><option value="P0014">ダイオード BAT54</option><option value="P0015">ダイオード 1SS355</option><option value="P0016">トランジスタ 2SC1815</option><option value="P0017">トランジスタ 2SA1015</option><option value="P0018">トランジスタ 2N3904</option><option value="P0019">トランジスタ 2N3906</option><option value="P0020">トランジスタ BC547</option><option value="P0021">IC NE555</option><option value="P0022">IC LM358</option><option value="P0023">IC 74HC00</option><option value="P0024">IC LM7805</option><option value="P0025">IC ATtiny85</option><option value="P0026">コネクタ 2P ピッチ2.54</option><option value="P0027">コネクタ 4P ピッチ2.54</option><option value="P0028">コネクタ USB Type-C</option><option value="P0029">コネクタ DCジャック 2.1mm</option><option value="P0030">コネクタ RJ45</option><option value="P0031">LED 赤 3mm</option><option value="P0032">LED 緑 3mm</option><option value="P0033">LED 青 5mm</option><option value="P0034">LED 白 5mm</option><option value="P0035">LED 黄 3mm</option><option value="P0036">ヒューズ 0.5A</option><option value="P0037">ヒューズ 1A</option><option value="P0038">ヒューズ 2A</option><option value="P0039">ヒューズ 3A</option><option value="P0040">ヒューズ 5A</option><option value="P0041">スイッチ タクト 6mm</option><option value="P0042">スイッチ スライド 2P</option><option value="P0043">スイッチ ロッカー</option><option value="P0044">スイッチ ディップ 4P</option><option value="P0045">スイッチ トグル</option><option value="P0046">リレー DC5V 1c</option><option value="P0047">リレー DC12V 1c</option><option value="P0048">リレー DC24V 1c</option><option value="P0049">リレー DC12V 2c</option><option value="P0050">リレー DC5V 2c</option></datalist>
+    <label style="display: inline-flex; align-items: center; gap: 4px; margin: 0; font-weight: 400; white-space: nowrap;">期間
+      <input type="date" name="dfrom" value="" aria-label="期間(から)" tabindex="-1">〜<input type="date" name="dto" value="" aria-label="期間(まで)" tabindex="-1"></label>
+    <select name="wh" tabindex="-1">
+      <option value="">倉庫:すべて</option>
+      <option value="WH01">第一倉庫</option><option value="WH02">第二倉庫</option><option value="WH03">第三倉庫</option>
+    </select>
+    
+    
+    
+    <button type="button" style="white-space: nowrap;" tabindex="-1">検索</button>
+  </form>
+  <form class="inline csv" id="csvform">
+    
+    
+    
+    
+    
+    
+    
+    <select name="scope" title="CSVに出す範囲" tabindex="-1">
+      <option value="all">CSV:全頁</option>
+      <option value="page">CSV:この頁(第1頁)</option>
+      <option value="range">CSV:頁を指定</option>
+    </select>
+    <span class="rng"><input type="number" name="from_page" value="1" min="1" max="1" class="pg" tabindex="-1"> 〜
+      <input type="number" name="to_page" value="1" min="1" max="1" class="pg" tabindex="-1"> 頁</span>
+    <button type="button" style="white-space: nowrap;" tabindex="-1">出力</button>
+  </form>
+</div>
+
+
+
+<p style="margin: 6px 0 4px;"><b>P0014 ダイオード BAT54</b>　入数 1,000</p>
+<table class="grid" style="width: auto; margin-bottom: 8px;">
+  <thead><tr><th>倉庫</th><th class="num">いまのケース在庫</th><th class="num">いまの個在庫</th><th class="num">履歴の合計(ケース)</th><th class="num">履歴の合計(個)</th><th>在庫と履歴</th></tr></thead>
+  <tbody>
+  
+    <tr><td>第一倉庫</td><td class="num">0</td><td class="num">0</td>
+        <td class="num">0</td><td class="num">0</td>
+        <td><span class="ok">一致</span></td></tr>
+  
+    <tr><td>第二倉庫</td><td class="num">0</td><td class="num">0</td>
+        <td class="num">0</td><td class="num">0</td>
+        <td><span class="ok">一致</span></td></tr>
+  
+    <tr><td>第三倉庫</td><td class="num">0</td><td class="num">0</td>
+        <td class="num">0</td><td class="num">0</td>
+        <td><span class="ok">一致</span></td></tr>
+  
+  </tbody>
+</table>
+
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; column-gap: 24px; margin: 4px 0 0;">
+  <p class="muted" style="margin: 0;">全 0 件(20 件ずつ表示)　現在の頁 <b>1</b> / 1</p>
+  <div class="pager" style="margin-top: 0;">
+  
+  <span>1 / 1 頁</span>
+  
+</div>
+</div>
+<div class="gridwrap">
+<table class="grid">
+  <thead><tr>
+    
+    <th><a class="sort" title="見本では開けません">日付 ▼</a></th>
+    <th><a class="sort" title="見本では開けません">区分</a></th><th><a class="sort" title="見本では開けません">倉庫</a></th><th class="num">ケース増減</th><th class="num">個増減</th><th class="num">ケース残</th><th class="num">個残</th><th>元伝票番号</th></tr></thead>
+  <tbody>
+  
+    <tr><td colspan="8" class="muted">該当する履歴がありません</td></tr>
+  
+  </tbody>
+</table>
+</div>
+<div class="pager">
+  
+  <span>1 / 1 頁</span>
+  
+</div>
+
+
+</div>
+
+</main>
+
+
+
+
+<script src="mihon.js"></script></body></html>

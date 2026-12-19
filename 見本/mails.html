@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>メール送信ログ - 電気部品 在庫管理(テスト)</title>
+  <link rel="stylesheet" href="style.css">
+<style>input,select,textarea,button:not(.close),label{pointer-events:none}.mihon{background:#fff3cd;border-bottom:1px solid #e0a800;padding:6px 16px;font-size:14px;text-align:center}.mihon a{margin-right:16px;font-weight:700}</style></head>
+<body><div class="mihon">これは見るだけの見本です。画面の移動だけできます。データはすべて架空のサンプルです。</div>
+<header class="top">
+  <a class="brand" href="menu.html">電気部品 在庫管理 <span class="badge">テスト</span></a>
+  
+  <nav><a href="menu.html">メニュー</a><div class="dd"><span class="ddlabel" tabindex="0">発注</span><div class="ddmenu"><a href="order-candidates.html">S10 発注(S11 発注予定一覧)</a><a href="orders.html">S12 発注照会・発注確定</a><a href="cancellations.html">S13 打ち切り申請・承認</a></div></div><div class="dd"><span class="ddlabel" tabindex="0">入出庫</span><div class="ddmenu"><a href="receipts.html">S20 入庫予定一覧・入庫登録</a><a href="receipt-history.html">S21 入庫照会(S22 返品登録)</a><a href="issues.html">S30 出庫処理</a><a href="transfers.html">S31 移動処理</a><a href="disposals.html">S32 廃棄処理</a><a href="stock-history.html">S33 出庫・移動・廃棄照会</a></div></div><div class="dd"><span class="ddlabel" tabindex="0">帳票</span><div class="ddmenu"><a href="stock.html">S40 在庫照会(S41 入出庫履歴)</a><a href="receipt-summary.html">S42 入庫集計</a><a href="issue-summary.html">S43 出庫集計</a></div></div><div class="dd"><span class="ddlabel" tabindex="0">マスター</span><div class="ddmenu"><a href="parts.html">S50 部品マスター</a><a href="supplier-parts.html">S51 仕入部品マスター</a><a href="suppliers.html">S52 仕入先マスター</a><a href="exchange-rates.html">S53 為替マスター</a><a href="places-warehouses.html">S54 倉庫・出庫先(工場)マスター</a><a href="employees.html">S55 社員マスター</a><a href="categories-packages.html">S56 区分マスター</a></div></div><div class="dd"><span class="ddlabel" tabindex="0">その他</span><div class="ddmenu"><a href="import.html">S57 CSV一括取込</a><a href="mails.html">S58 メール送信ログ</a></div></div></nav>
+  <form class="logout"><span>佐藤 健一</span><button type="button" tabindex="-1">ログアウト</button></form>
+  
+</header>
+<main>
+  
+  
+<h1 style="margin-bottom: 8px;">S58 メール送信ログ</h1>
+<p class="muted" style="margin: 0 0 8px;">テスト中のため、メールは実際には送りません(記録だけ残します)。</p>
+
+<div class="toolbar">
+  <form class="inline">
+    <input name="q" value="" placeholder="発注番号・宛先・件名で検索" class="qbox" tabindex="-1">
+    <select name="result" tabindex="-1">
+      <option value="">結果:すべて</option>
+      <option value="成功">成功</option><option value="失敗">失敗</option><option value="未送信(テスト)">未送信(テスト)</option>
+    </select>
+    <input type="date" name="date_from" value="" title="開始日" tabindex="-1"> 〜
+    <input type="date" name="date_to" value="" title="終了日" tabindex="-1">
+    
+    <button type="button" tabindex="-1">検索</button>
+  </form>
+  <form class="inline csv" id="csvform">
+    
+    
+    
+    
+    
+    
+    <select name="scope" title="CSVに出す範囲" tabindex="-1">
+      <option value="all">CSV:全頁</option>
+      <option value="page">CSV:この頁(第1頁)</option>
+      <option value="range">CSV:頁を指定</option>
+    </select>
+    <span class="rng"><input type="number" name="from_page" value="1" min="1" max="3" class="pg" tabindex="-1"> 〜
+      <input type="number" name="to_page" value="3" min="1" max="3" class="pg" tabindex="-1"> 頁</span>
+    <button type="button" tabindex="-1">出力</button>
+  </form>
+</div>
+
+
+
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; column-gap: 24px; margin: 12px 0 2px;">
+  <p class="muted" style="margin: 0;">全 42 件(20 件ずつ表示)　現在の頁 <b>1</b> / 3</p>
+  <div class="pager" style="margin-top: 0;">
+  
+  <span>1 / 3 頁</span>
+  <a title="見本では開けません">次へ</a><a title="見本では開けません">最後</a>
+</div>
+</div>
+<div class="gridwrap">
+<table class="grid selectable">
+  <thead><tr>
+    <th><a class="sort" href="mails.html">日時 ▼</a></th>
+    <th>発注番号</th><th>宛先</th><th>件名</th><th>結果</th><th></th></tr></thead>
+  <tbody>
+  
+    <tr>
+      <td>2026/12/16 12:27</td><td>PO26120016</td><td>emp001@example.com</td>
+      <td>【受注確定】PO26120016</td>
+      <td>未送信(テスト)</td>
+      <td><a href="m-mails-049.html">開く</a></td>
+    </tr>
+  
+    <tr>
+      <td>2026/12/15 17:29</td><td>PO26120004</td><td>sup004@example.com</td>
+      <td>【打ち切り】PO26120004</td>
+      <td>未送信(テスト)</td>
+      <td><a href="m-mails-050.html">開く</a></td>
+    </tr>
+  
+    <tr>
+      <td>2026/12/14 21:10</td><td>PO26120024</td><td>sup010@example.com</td>
+      <td>【発注】PO26120024</td>
+      <td>未送信(テスト)</td>
+      <td><a href="m-mails-051.html">開く</a></td>
+    </tr>
+  
+    <tr>
+      <td>2026/12/14 19:19</td><td>PO26120023</td><td>sup008@example.com</td>
+      <td>【発注】PO26120023</td>
+      <td>未送信(テスト)</td>
+      <td><a href="m-mails-052.html">開く</a></td>
+    </tr>
+  
+    <tr>
+      <td>2026/12/13 21:03</td><td>PO26120021</td><td>sup028@example.com</td>
+      <td>【発注】PO26120021</td>
+      <td>未送信(テスト)</td>
+      <td><a href="m-mails-053.html">開く</a></td>
+    </tr>
+  
+    <tr>
+      <td>2026/12/13 21:03</td><td>PO26120020</td><td>sup009@example.com</td>
+      <td>【発注】PO26120020</td>
+      <td>未送信(テスト)</td>
+      <td><a href="m-mails-054.html">開く</a></td>
+    </tr>
+  
+    <tr>
+      <td>2026/12/13 21:03</td><td>PO26120019</td><td>sup006@example.com</td>
+      <td>【発注】PO26120019</td>
+      <td>未送信(テスト)</td>
+      <td><a href="m-mails-055.html">開く</a></td>
+    </tr>
+  
+    <tr>
+      <td>2026/12/13 20:47</td><td>PO26120018</td><td>sup006@example.com</td>
+      <td>【発注】PO26120018</td>
+      <td>未送信(テスト)</td>
+      <td><a href="m-mails-056.html">開く</a></td>
+    </tr>
+  
+    <tr>
+      <td>2026/12/13 20:21</td><td>PO26120017</td><td>sup023@example.com</td>
+      <td>【発注】PO26120017</td>
+      <td>未送信(テスト)</td>
+      <td><a href="m-mails-057.html">開く</a></td>
+    </tr>
+  
+    <tr>
+      <td>2026/12/13 19:30</td><td>PO26120016</td><td>sup001@example.com</td>
+      <td>【発注】PO26120016</td>
+      <td>未送信(テスト)</td>
+      <td><a href="m-mails-058.html">開く</a></td>
+    </tr>
+  
+    <tr>
+      <td>2026/12/13 19:10</td><td>PO26120015</td><td>sup012@example.com</td>
+      <td>【発注】PO26120015</td>
+      <td>未送信(テスト)</td>
+      <td><a href="m-mails-059.html">開く</a></td>
+    </tr>
+  
+    <tr>
+      <td>2026/12/13 19:08</td><td>PO26120014</td><td>sup023@example.com</td>
+      <td>【発注】PO26120014</td>
+      <td>未送信(テスト)</td>
+      <td><a href="m-mails-060.html">開く</a></td>
+    </tr>
+  
+    <tr>
+      <td>2026/12/13 19:08</td><td>PO26120013</td><td>sup004@example.com</td>
+      <td>【発注】PO26120013</td>
+      <td>未送信(テスト)</td>
+      <td><a href="m-mails-061.html">開く</a></td>
+    </tr>
+  
+    <tr>
+      <td>2026/12/13 15:59</td><td>PO26120012</td><td>sup003@example.com</td>
+      <td>【発注】PO26120012</td>
+      <td>未送信(テスト)</td>
+      <td><a href="m-mails-062.html">開く</a></td>
+    </tr>
+  
+    <tr>
+      <td>2026/12/13 15:59</td><td>PO26120011</td><td>sup001@example.com</td>
+      <td>【発注】PO26120011</td>
+      <td>未送信(テスト)</td>
+      <td><a href="m-mails-063.html">開く</a></td>
+    </tr>
+  
+    <tr>
+      <td>2026/12/12 13:57</td><td>PO26120010</td><td>sup005@example.com</td>
+      <td>【発注のお知らせ】PO26120010</td>
+      <td>未送信(テスト)</td>
+      <td><a href="m-mails-064.html">開く</a></td>
+    </tr>
+  
+    <tr>
+      <td>2026/12/12 13:57</td><td>PO26120009</td><td>sup028@example.com</td>
+      <td>【発注のお知らせ】PO26120009</td>
+      <td>未送信(テスト)</td>
+      <td><a href="m-mails-065.html">開く</a></td>
+    </tr>
+  
+    <tr>
+      <td>2026/12/12 13:57</td><td>PO26120008</td><td>sup021@example.com</td>
+      <td>【発注のお知らせ】PO26120008</td>
+      <td>未送信(テスト)</td>
+      <td><a href="m-mails-066.html">開く</a></td>
+    </tr>
+  
+    <tr>
+      <td>2026/12/12 13:57</td><td>PO26120007</td><td>sup027@example.com</td>
+      <td>【発注のお知らせ】PO26120007</td>
+      <td>未送信(テスト)</td>
+      <td><a href="m-mails-067.html">開く</a></td>
+    </tr>
+  
+    <tr>
+      <td>2026/12/12 13:57</td><td>PO26120006</td><td>sup007@example.com</td>
+      <td>【発注のお知らせ】PO26120006</td>
+      <td>未送信(テスト)</td>
+      <td><a href="m-mails-068.html">開く</a></td>
+    </tr>
+  
+  </tbody>
+</table>
+</div>
+<div class="pager">
+  
+  <span>1 / 3 頁</span>
+  <a title="見本では開けません">次へ</a><a title="見本では開けません">最後</a>
+</div>
+
+</main>
+
+
+
+
+<script src="mihon.js"></script></body></html>

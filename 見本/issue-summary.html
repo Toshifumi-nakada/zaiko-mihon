@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>出庫集計 - 電気部品 在庫管理(テスト)</title>
+  <link rel="stylesheet" href="style.css">
+<style>input,select,textarea,button:not(.close),label{pointer-events:none}.mihon{background:#fff3cd;border-bottom:1px solid #e0a800;padding:6px 16px;font-size:14px;text-align:center}.mihon a{margin-right:16px;font-weight:700}</style></head>
+<body><div class="mihon">これは見るだけの見本です。画面の移動だけできます。データはすべて架空のサンプルです。</div>
+<header class="top">
+  <a class="brand" href="menu.html">電気部品 在庫管理 <span class="badge">テスト</span></a>
+  
+  <nav><a href="menu.html">メニュー</a><div class="dd"><span class="ddlabel" tabindex="0">発注</span><div class="ddmenu"><a href="order-candidates.html">S10 発注(S11 発注予定一覧)</a><a href="orders.html">S12 発注照会・発注確定</a><a href="cancellations.html">S13 打ち切り申請・承認</a></div></div><div class="dd"><span class="ddlabel" tabindex="0">入出庫</span><div class="ddmenu"><a href="receipts.html">S20 入庫予定一覧・入庫登録</a><a href="receipt-history.html">S21 入庫照会(S22 返品登録)</a><a href="issues.html">S30 出庫処理</a><a href="transfers.html">S31 移動処理</a><a href="disposals.html">S32 廃棄処理</a><a href="stock-history.html">S33 出庫・移動・廃棄照会</a></div></div><div class="dd"><span class="ddlabel" tabindex="0">帳票</span><div class="ddmenu"><a href="stock.html">S40 在庫照会(S41 入出庫履歴)</a><a href="receipt-summary.html">S42 入庫集計</a><a href="issue-summary.html">S43 出庫集計</a></div></div><div class="dd"><span class="ddlabel" tabindex="0">マスター</span><div class="ddmenu"><a href="parts.html">S50 部品マスター</a><a href="supplier-parts.html">S51 仕入部品マスター</a><a href="suppliers.html">S52 仕入先マスター</a><a href="exchange-rates.html">S53 為替マスター</a><a href="places-warehouses.html">S54 倉庫・出庫先(工場)マスター</a><a href="employees.html">S55 社員マスター</a><a href="categories-packages.html">S56 区分マスター</a></div></div><div class="dd"><span class="ddlabel" tabindex="0">その他</span><div class="ddmenu"><a href="import.html">S57 CSV一括取込</a><a href="mails.html">S58 メール送信ログ</a></div></div></nav>
+  <form class="logout"><span>佐藤 健一</span><button type="button" tabindex="-1">ログアウト</button></form>
+  
+</header>
+<main>
+  
+  
+<style>
+.s43 .toolbar { row-gap: 4px; margin-bottom: 2px; }
+.s43 .toolbar input:not([type=hidden]), .s43 .toolbar select, .s43 .toolbar button { box-sizing: border-box; height: 36px; }
+.s43 .toolbar input.q { width: 12em; }
+.s43 .grid th, .s43 .grid td { padding-left: 6px; padding-right: 6px; }
+.s43 .grid tr.hl td { background: #fff1a8; }
+.s43 .grid tr.total td { background: #eef2f7; font-weight: 600; }
+.s43 .note { font-size: 12px; color: #5b6b7c; margin: 0 0 4px; }
+</style>
+<div class="s43">
+<h1 style="margin: 0 0 4px;">S43 出庫集計</h1>
+<p class="note">出庫日の期間で、出庫伝票だけを集計します(移動・廃棄は含みません)。金額は、出庫したときの単価(移動平均 ÷ 入数)× 出庫個数です。行の名前を押すと、出庫の明細が開きます。</p>
+<div class="toolbar">
+  <form class="inline">
+    <label style="display: inline-flex; align-items: center; gap: 4px; margin: 0; font-weight: 400; white-space: nowrap;">期間
+      <input type="date" name="dfrom" value="2026-12-01" aria-label="期間(から)" tabindex="-1">〜<input type="date" name="dto" value="2026-12-18" aria-label="期間(まで)" tabindex="-1"></label>
+    <select name="wh" tabindex="-1">
+      <option value="">倉庫:すべて</option>
+      <option value="WH01">第一倉庫</option><option value="WH02">第二倉庫</option><option value="WH03">第三倉庫</option>
+    </select>
+    <select name="dest" tabindex="-1">
+      <option value="">出庫先:すべて</option>
+      <option value="FAC01">FAC01 北工場</option><option value="FAC02">FAC02 南工場</option><option value="FAC03">FAC03 東工場</option><option value="FAC04">FAC04 西工場</option><option value="FAC05">FAC05 中央工場</option>
+    </select>
+    <input name="q" value="" placeholder="部品コード・名前" class="q" autocomplete="off" tabindex="-1">
+    <select name="by" title="集計の切り口" tabindex="-1">
+      <option value="dest" selected="">出庫先別</option><option value="part">部品別</option><option value="wh">倉庫別</option><option value="month">月別</option>
+    </select>
+    
+    
+    <button type="button" style="white-space: nowrap;" tabindex="-1">集計</button>
+  </form>
+  <form class="inline csv" id="csvform">
+    
+    
+    <select name="scope" title="CSVに出す範囲" tabindex="-1">
+      <option value="all">CSV:全頁</option>
+      <option value="page">CSV:この頁(第1頁)</option>
+      <option value="range">CSV:頁を指定</option>
+    </select>
+    <span class="rng"><input type="number" name="from_page" value="1" min="1" max="1" class="pg" tabindex="-1"> 〜
+      <input type="number" name="to_page" value="1" min="1" max="1" class="pg" tabindex="-1"> 頁</span>
+    <button type="button" style="white-space: nowrap;" tabindex="-1">出力</button>
+  </form>
+</div>
+
+
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; column-gap: 24px; margin: 4px 0 0;">
+  <p class="muted" style="margin: 0;">全 3 件(20 件ずつ表示)　現在の頁 <b>1</b> / 1</p>
+  <div class="pager" style="margin-top: 0;">
+  
+  <span>1 / 1 頁</span>
+  
+</div>
+</div>
+<div class="gridwrap">
+<table class="grid">
+  <thead><tr>
+    
+    <th><a class="sort" title="見本では開けません">出庫先別 ▲</a></th>
+    <th class="num"><a class="sort" title="見本では開けません">出庫個数</a></th><th class="num"><a class="sort" title="見本では開けません">出庫金額(円)</a></th></tr></thead>
+  <tbody>
+  
+    <tr class="">
+      <td><a href="d-issue-summary-050.html" data-popup-mark="">FAC01 北工場</a></td>
+      <td class="num">1,344</td><td class="num">47,651.40</td>
+    </tr>
+  
+    <tr class="">
+      <td><a href="d-issue-summary-051.html" data-popup-mark="">FAC02 南工場</a></td>
+      <td class="num">14,768</td><td class="num">28,218.62</td>
+    </tr>
+  
+    <tr class="">
+      <td><a href="d-issue-summary-052.html" data-popup-mark="">FAC05 中央工場</a></td>
+      <td class="num">16,221</td><td class="num">97,537.88</td>
+    </tr>
+  
+  
+    <tr class="total"><td>合計(全 3 件)</td>
+      <td class="num">32,333</td><td class="num">173,407.90</td></tr>
+  
+  </tbody>
+</table>
+</div>
+<div class="pager">
+  
+  <span>1 / 1 頁</span>
+  
+</div>
+
+
+</div>
+
+</main>
+
+
+
+
+<script src="mihon.js"></script></body></html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>受注一覧 - 仕入先画面(テスト)</title>
+  <link rel="stylesheet" href="style.css">
+<style>input,select,textarea,button:not(.close),label{pointer-events:none}.mihon{background:#fff3cd;border-bottom:1px solid #e0a800;padding:6px 16px;font-size:14px;text-align:center}.mihon a{margin-right:16px;font-weight:700}@media print{.mihon{display:none}}</style></head>
+<body><div class="mihon"><a href="menu.html">← 社内の画面の見本へ</a>仕入先画面の見本です(見るだけ)。データはすべて架空のサンプルです。</div>
+<header class="top">
+  <a class="brand" href="sup-orders.html">仕入先画面 <span class="badge">テスト</span></a>
+  
+  <span style="flex: 1;"></span>
+  <div class="logout"><span>見本仕入先01 株式会社　見本仕入先01 株式会社 担当</span></div>
+  
+</header>
+<main>
+  
+  
+<h1 style="margin-bottom: 8px;">P02 受注一覧</h1>
+<p style="margin: 0 0 8px;">確認が必要な受注が <b>1</b> 件あります。<a title="見本では開けません">要対応だけを表示</a></p>
+<div class="toolbar">
+  <form class="inline">
+    <select name="fstatus" tabindex="-1">
+      <option value="">状態:すべて</option>
+      <option value="要対応(未受注・差戻し)">要対応(未受注・差戻し)</option><option value="未受注">未受注</option><option value="受注">受注</option><option value="受注確定">受注確定</option><option value="発注確定">発注確定</option><option value="一部入庫">一部入庫</option><option value="完了">完了</option><option value="取消">取消</option>
+    </select>
+    <input type="date" name="date_from" value="" title="発注日の開始" tabindex="-1"> 〜
+    <input type="date" name="date_to" value="" title="発注日の終了" tabindex="-1">
+    
+    
+    <button type="button" tabindex="-1">検索</button>
+  </form>
+  <form style="margin: 0 0 0 auto;"><button type="button" tabindex="-1">ログアウト</button></form>
+</div>
+
+
+
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; column-gap: 24px; margin: 12px 0 2px;">
+  <p class="muted" style="margin: 0;">全 3 件(20 件ずつ表示)　現在の頁 <b>1</b> / 1</p>
+  <div class="pager" style="margin-top: 0;">
+  
+  <span>1 / 1 頁</span>
+  
+</div>
+</div>
+<div class="gridwrap">
+<table class="grid">
+  <thead><tr>
+    <th><a class="sort" title="見本では開けません">発注番号</a></th>
+    <th><a class="sort" title="見本では開けません">発注日</a></th>
+    <th class="num">明細数</th>
+    <th>部品コード</th><th>部品名</th><th class="num">受注数(ケース)</th><th class="num">ケース単価</th>
+    <th><a class="sort" title="見本では開けません">最も早い希望納期</a></th>
+    <th>状態</th><th></th></tr></thead>
+  <tbody>
+  
+    
+    
+    <tr class="">
+      <td rowspan="1"><a href="sup-PO26120011.html">PO26120011</a></td>
+      <td rowspan="1">2026/12/13</td>
+      <td class="num" rowspan="1">1</td>
+      <td>SUP001-P0001</td>
+      <td>抵抗器 1kΩ 1/10W</td>
+      <td class="num">3</td>
+      <td class="num">30,161.56 円</td>
+      <td rowspan="1">2026/12/18</td>
+      <td rowspan="1"><a class="btn" href="sup-PO26120011.html">受注処理へ</a></td>
+      <td rowspan="1"><a class="btn" href="sup-PO26120011-print.html" rel="noopener">受注書</a></td>
+    </tr>
+    
+  
+    
+    
+    <tr class="">
+      <td rowspan="1"><a href="sup-PO26120016.html">PO26120016</a></td>
+      <td rowspan="1">2026/12/13</td>
+      <td class="num" rowspan="1">1</td>
+      <td>SUP001-P0001</td>
+      <td>抵抗器 1kΩ 1/10W</td>
+      <td class="num">3</td>
+      <td class="num">30,161.56 円</td>
+      <td rowspan="1">2026/12/18</td>
+      <td rowspan="1">受注確定</td>
+      <td rowspan="1"><a class="btn" href="sup-PO26120016-print.html" rel="noopener">受注書</a></td>
+    </tr>
+    
+  
+    
+    
+    <tr class="inactive">
+      <td rowspan="4"><a href="sup-PO26100007.html">PO26100007</a></td>
+      <td rowspan="4">2026/10/18</td>
+      <td class="num" rowspan="4">4</td>
+      <td>SUP001-P0041</td>
+      <td>スイッチ タクト 6mm</td>
+      <td class="num">9</td>
+      <td class="num">15,287.03 円</td>
+      <td rowspan="4">2026/10/21</td>
+      <td rowspan="4">完了</td>
+      <td rowspan="4"><a class="btn" href="sup-PO26100007-print.html" rel="noopener">受注書</a></td>
+    </tr>
+    
+    <tr class="inactive">
+      <td>SUP001-P0032</td><td>LED 緑 3mm</td><td class="num">2</td><td class="num">12,911.49 円</td>
+    </tr>
+    
+    <tr class="inactive">
+      <td>SUP001-P0040</td><td>ヒューズ 5A</td><td class="num">4</td><td class="num">21,534.74 円</td>
+    </tr>
+    
+    <tr class="inactive">
+      <td>SUP001-P0001</td><td>抵抗器 1kΩ 1/10W</td><td class="num">8</td><td class="num">28,454.30 円</td>
+    </tr>
+    
+  
+  </tbody>
+</table>
+</div>
+<div class="pager">
+  
+  <span>1 / 1 頁</span>
+  
+</div>
+
+</main>
+
+
+
+
+
+</body></html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>仕入先マスター - 電気部品 在庫管理(テスト)</title>
+  <link rel="stylesheet" href="style.css">
+<style>input,select,textarea,button:not(.close),label{pointer-events:none}.mihon{background:#fff3cd;border-bottom:1px solid #e0a800;padding:6px 16px;font-size:14px;text-align:center}.mihon a{margin-right:16px;font-weight:700}</style></head>
+<body><div class="mihon">これは見るだけの見本です。画面の移動だけできます。データはすべて架空のサンプルです。</div>
+<header class="top">
+  <a class="brand" href="menu.html">電気部品 在庫管理 <span class="badge">テスト</span></a>
+  
+  <nav><a href="menu.html">メニュー</a><div class="dd"><span class="ddlabel" tabindex="0">発注</span><div class="ddmenu"><a href="order-candidates.html">S10 発注(S11 発注予定一覧)</a><a href="orders.html">S12 発注照会・発注確定</a><a href="cancellations.html">S13 打ち切り申請・承認</a></div></div><div class="dd"><span class="ddlabel" tabindex="0">入出庫</span><div class="ddmenu"><a href="receipts.html">S20 入庫予定一覧・入庫登録</a><a href="receipt-history.html">S21 入庫照会(S22 返品登録)</a><a href="issues.html">S30 出庫処理</a><a href="transfers.html">S31 移動処理</a><a href="disposals.html">S32 廃棄処理</a><a href="stock-history.html">S33 出庫・移動・廃棄照会</a></div></div><div class="dd"><span class="ddlabel" tabindex="0">帳票</span><div class="ddmenu"><a href="stock.html">S40 在庫照会(S41 入出庫履歴)</a><a href="receipt-summary.html">S42 入庫集計</a><a href="issue-summary.html">S43 出庫集計</a></div></div><div class="dd"><span class="ddlabel" tabindex="0">マスター</span><div class="ddmenu"><a href="parts.html">S50 部品マスター</a><a href="supplier-parts.html">S51 仕入部品マスター</a><a href="suppliers.html">S52 仕入先マスター</a><a href="exchange-rates.html">S53 為替マスター</a><a href="places-warehouses.html">S54 倉庫・出庫先(工場)マスター</a><a href="employees.html">S55 社員マスター</a><a href="categories-packages.html">S56 区分マスター</a></div></div><div class="dd"><span class="ddlabel" tabindex="0">その他</span><div class="ddmenu"><a href="import.html">S57 CSV一括取込</a><a href="mails.html">S58 メール送信ログ</a></div></div></nav>
+  <form class="logout"><span>佐藤 健一</span><button type="button" tabindex="-1">ログアウト</button></form>
+  
+</header>
+<main>
+  
+  
+<h1 style="margin-bottom: 8px;">S52 仕入先マスター</h1>
+<div class="toolbar">
+  <form class="inline">
+    <input name="q" value="" placeholder="仕入先コード・名称・担当者で検索" class="qbox" tabindex="-1">
+    <select name="active" tabindex="-1">
+      <option value="" selected="">すべて</option>
+      <option value="1">有効だけ</option>
+      <option value="0">無効だけ</option>
+    </select>
+    
+    
+    <button type="button" tabindex="-1">検索</button>
+  </form>
+  <form class="inline csv" id="csvform">
+    
+    
+    
+    
+    
+    <select name="scope" title="CSVに出す範囲" tabindex="-1">
+      <option value="all">CSV:全頁</option>
+      <option value="page">CSV:この頁(第1頁)</option>
+      <option value="range">CSV:頁を指定</option>
+    </select>
+    <span class="rng"><input type="number" name="from_page" value="1" min="1" max="2" class="pg" tabindex="-1"> 〜
+      <input type="number" name="to_page" value="2" min="1" max="2" class="pg" tabindex="-1"> 頁</span>
+    <button type="button" tabindex="-1">出力</button>
+  </form>
+  <span class="spacer"></span>
+  <a class="btn primary" href="m-suppliers-001.html">新規登録</a>
+</div>
+
+
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; column-gap: 24px; margin: 12px 0 2px;">
+  <p class="muted" style="margin: 0;">全 30 件(20 件ずつ表示)　現在の頁 <b>1</b> / 2</p>
+  <div class="pager" style="margin-top: 0;">
+  
+  <span>1 / 2 頁</span>
+  <a title="見本では開けません">次へ</a><a title="見本では開けません">最後</a>
+</div>
+</div>
+<div class="gridwrap">
+<table class="grid selectable">
+  <thead><tr>
+    
+    <th><a class="sort" href="suppliers.html">仕入先コード ▲</a></th>
+    
+    <th><a class="sort" href="suppliers.html">仕入先名</a></th>
+    
+    <th>通貨</th><th>担当者名</th><th>電話番号</th><th class="num">ユーザー数</th><th>有効</th></tr></thead>
+  <tbody>
+  
+    <tr id="row-SUP001" class="">
+      <td><a href="m-suppliers-002.html">SUP001</a></td><td>見本仕入先01 株式会社</td><td>円</td>
+      <td>担当 01</td><td>03-0000-0001</td><td class="num">1</td>
+      <td>有効</td>
+    </tr>
+  
+    <tr id="row-SUP002" class="">
+      <td><a href="m-suppliers-003.html">SUP002</a></td><td>見本仕入先02 株式会社</td><td>円</td>
+      <td>担当 02</td><td>03-0000-0002</td><td class="num">1</td>
+      <td>有効</td>
+    </tr>
+  
+    <tr id="row-SUP003" class="">
+      <td><a href="m-suppliers-004.html">SUP003</a></td><td>Sample Supplier 03</td><td>ドル</td>
+      <td>担当 03</td><td>03-0000-0003</td><td class="num">1</td>
+      <td>有効</td>
+    </tr>
+  
+    <tr id="row-SUP004" class="">
+      <td><a href="m-suppliers-005.html">SUP004</a></td><td>見本仕入先04 株式会社</td><td>円</td>
+      <td>担当 04</td><td>03-0000-0004</td><td class="num">1</td>
+      <td>有効</td>
+    </tr>
+  
+    <tr id="row-SUP005" class="">
+      <td><a href="m-suppliers-006.html">SUP005</a></td><td>見本仕入先05 株式会社</td><td>円</td>
+      <td>担当 05</td><td>03-0000-0005</td><td class="num">1</td>
+      <td>有効</td>
+    </tr>
+  
+    <tr id="row-SUP006" class="">
+      <td><a href="m-suppliers-007.html">SUP006</a></td><td>Sample Supplier 06</td><td>ドル</td>
+      <td>担当 06</td><td>03-0000-0006</td><td class="num">1</td>
+      <td>有効</td>
+    </tr>
+  
+    <tr id="row-SUP007" class="">
+      <td><a href="m-suppliers-008.html">SUP007</a></td><td>見本仕入先07 株式会社</td><td>円</td>
+      <td>担当 07</td><td>03-0000-0007</td><td class="num">1</td>
+      <td>有効</td>
+    </tr>
+  
+    <tr id="row-SUP008" class="">
+      <td><a href="m-suppliers-009.html">SUP008</a></td><td>見本仕入先08 株式会社</td><td>円</td>
+      <td>担当 08</td><td>03-0000-0008</td><td class="num">1</td>
+      <td>有効</td>
+    </tr>
+  
+    <tr id="row-SUP009" class="">
+      <td><a href="m-suppliers-010.html">SUP009</a></td><td>Sample Supplier 09</td><td>ドル</td>
+      <td>担当 09</td><td>03-0000-0009</td><td class="num">1</td>
+      <td>有効</td>
+    </tr>
+  
+    <tr id="row-SUP010" class="">
+      <td><a href="m-suppliers-011.html">SUP010</a></td><td>見本仕入先10 株式会社</td><td>円</td>
+      <td>担当 10</td><td>03-0000-0010</td><td class="num">1</td>
+      <td>有効</td>
+    </tr>
+  
+    <tr id="row-SUP011" class="">
+      <td><a href="m-suppliers-012.html">SUP011</a></td><td>見本仕入先11 株式会社</td><td>円</td>
+      <td>担当 11</td><td>03-0000-0011</td><td class="num">1</td>
+      <td>有効</td>
+    </tr>
+  
+    <tr id="row-SUP012" class="">
+      <td><a href="m-suppliers-013.html">SUP012</a></td><td>Sample Supplier 12</td><td>ドル</td>
+      <td>担当 12</td><td>03-0000-0012</td><td class="num">1</td>
+      <td>有効</td>
+    </tr>
+  
+    <tr id="row-SUP013" class="">
+      <td><a href="m-suppliers-014.html">SUP013</a></td><td>見本仕入先13 株式会社</td><td>円</td>
+      <td>担当 13</td><td>03-0000-0013</td><td class="num">1</td>
+      <td>有効</td>
+    </tr>
+  
+    <tr id="row-SUP014" class="">
+      <td><a href="m-suppliers-015.html">SUP014</a></td><td>見本仕入先14 株式会社</td><td>円</td>
+      <td>担当 14</td><td>03-0000-0014</td><td class="num">1</td>
+      <td>有効</td>
+    </tr>
+  
+    <tr id="row-SUP015" class="">
+      <td><a href="m-suppliers-016.html">SUP015</a></td><td>Sample Supplier 15</td><td>ドル</td>
+      <td>担当 15</td><td>03-0000-0015</td><td class="num">1</td>
+      <td>有効</td>
+    </tr>
+  
+    <tr id="row-SUP016" class="">
+      <td><a href="m-suppliers-017.html">SUP016</a></td><td>見本仕入先16 株式会社</td><td>円</td>
+      <td>担当 16</td><td>03-0000-0016</td><td class="num">1</td>
+      <td>有効</td>
+    </tr>
+  
+    <tr id="row-SUP017" class="">
+      <td><a href="m-suppliers-018.html">SUP017</a></td><td>見本仕入先17 株式会社</td><td>円</td>
+      <td>担当 17</td><td>03-0000-0017</td><td class="num">1</td>
+      <td>有効</td>
+    </tr>
+  
+    <tr id="row-SUP018" class="">
+      <td><a href="m-suppliers-019.html">SUP018</a></td><td>Sample Supplier 18</td><td>ドル</td>
+      <td>担当 18</td><td>03-0000-0018</td><td class="num">1</td>
+      <td>有効</td>
+    </tr>
+  
+    <tr id="row-SUP019" class="">
+      <td><a href="m-suppliers-020.html">SUP019</a></td><td>見本仕入先19 株式会社</td><td>円</td>
+      <td>担当 19</td><td>03-0000-0019</td><td class="num">1</td>
+      <td>有効</td>
+    </tr>
+  
+    <tr id="row-SUP020" class="">
+      <td><a href="m-suppliers-021.html">SUP020</a></td><td>見本仕入先20 株式会社</td><td>円</td>
+      <td>担当 20</td><td>03-0000-0020</td><td class="num">1</td>
+      <td>有効</td>
+    </tr>
+  
+  </tbody>
+</table>
+</div>
+<div class="pager">
+  
+  <span>1 / 2 頁</span>
+  <a title="見本では開けません">次へ</a><a title="見本では開けません">最後</a>
+</div>
+
+</main>
+
+
+
+
+<script src="mihon.js"></script></body></html>

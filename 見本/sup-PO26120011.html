@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>納入予定入力 - 仕入先画面(テスト)</title>
+  <link rel="stylesheet" href="style.css">
+<style>input,select,textarea,button:not(.close),label{pointer-events:none}.mihon{background:#fff3cd;border-bottom:1px solid #e0a800;padding:6px 16px;font-size:14px;text-align:center}.mihon a{margin-right:16px;font-weight:700}@media print{.mihon{display:none}}</style></head>
+<body><div class="mihon"><a href="sup-orders.html">← 受注一覧に戻る</a>仕入先画面の見本です(見るだけ)。データはすべて架空のサンプルです。</div>
+<header class="top">
+  <a class="brand" href="sup-orders.html">仕入先画面 <span class="badge">テスト</span></a>
+  
+  <span style="flex: 1;"></span>
+  <div class="logout"><span>見本仕入先01 株式会社　見本仕入先01 株式会社 担当</span></div>
+  
+</header>
+<main>
+  
+  
+<p style="margin: 0 0 6px;"><a href="sup-orders.html">← 受注一覧に戻る</a></p>
+<h1 style="margin-bottom: 8px;">納入予定入力</h1>
+<p style="margin: 0 0 8px;">発注番号 <b>PO26120011</b>　発注日 2026/12/13　状態 <b>未受注</b></p>
+
+
+
+
+
+<form id="planform" autocomplete="off" data-popup-main="" data-popup-sel="PO26120011">
+
+
+<section class="card" data-line="62" data-need="3" style="margin-bottom: 12px;">
+  <h2 style="margin: 0 0 6px;">1. SUP001-P0001　抵抗器 1kΩ 1/10W</h2>
+  <p style="margin: 0 0 6px;">発注数 <b>3</b> ケース　希望納期 2026/12/18　ケース単価 ¥30,161.56
+    予定合計 <b class="sum">0</b> / 3<span class="undecided">(3 ケース未定)</span></p>
+  
+  
+  <table class="grid" style="width: auto;">
+    <thead><tr><th>分納</th><th>納入予定日</th><th class="num">予定数(ケース)</th><th>入庫</th><th></th></tr></thead>
+    <tbody class="rows">
+    
+    
+      
+      <tr class="edit">
+        <td class="seq">1</td>
+        <td><input type="date" name="d_62" value="" tabindex="-1"></td>
+        <td class="num"><input type="text" name="c_62" value="" inputmode="numeric" style="width: 80px; text-align: right;" tabindex="-1"></td>
+        <td></td>
+        <td><button type="button" class="delrow" title="この行を削除" tabindex="-1">×</button></td>
+      </tr>
+      
+    
+    </tbody>
+  </table>
+  <p style="margin: 6px 0 0;"><button type="button" class="addrow" tabindex="-1">＋ 分納を追加</button></p>
+</section>
+
+
+
+<p class="muted">納入予定(日付と数)を入力して保存すると、受注した扱いになります(発注元は、受注後は内容を訂正できません)。未定の分は、あとから追加できます。納入できない分は、発注確定のあとで「打ち切り申請」から申請してください。全明細の予定合計が発注数と一致すると、受注確定できます。</p>
+<button type="button" name="action" value="save" tabindex="-1">予定を保存</button>
+<button type="button" name="action" value="fix" class="primary" id="fixbtn" disabled="" tabindex="-1">受注確定する</button>
+
+<a class="btn" href="sup-orders.html" data-popup-close="">閉じる</a>
+</form>
+
+</main>
+
+
+
+
+
+</body></html>

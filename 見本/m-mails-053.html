@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>メールの内容 - 電気部品 在庫管理(テスト)</title>
+  <link rel="stylesheet" href="style.css">
+<style>input,select,textarea,button:not(.close),label{pointer-events:none}.mihon{background:#fff3cd;border-bottom:1px solid #e0a800;padding:6px 16px;font-size:14px;text-align:center}.mihon a{margin-right:16px;font-weight:700}</style></head>
+<body><div class="mihon"><a href="#" data-mihon-back="">← 前の画面に戻る</a>これは見るだけの見本です。画面の移動だけできます。データはすべて架空のサンプルです。</div>
+<header class="top">
+  <a class="brand" href="menu.html">電気部品 在庫管理 <span class="badge">テスト</span></a>
+  
+  <nav><a href="menu.html">メニュー</a><div class="dd"><span class="ddlabel" tabindex="0">発注</span><div class="ddmenu"><a href="order-candidates.html">S10 発注(S11 発注予定一覧)</a><a href="orders.html">S12 発注照会・発注確定</a><a href="cancellations.html">S13 打ち切り申請・承認</a></div></div><div class="dd"><span class="ddlabel" tabindex="0">入出庫</span><div class="ddmenu"><a href="receipts.html">S20 入庫予定一覧・入庫登録</a><a href="receipt-history.html">S21 入庫照会(S22 返品登録)</a><a href="issues.html">S30 出庫処理</a><a href="transfers.html">S31 移動処理</a><a href="disposals.html">S32 廃棄処理</a><a href="stock-history.html">S33 出庫・移動・廃棄照会</a></div></div><div class="dd"><span class="ddlabel" tabindex="0">帳票</span><div class="ddmenu"><a href="stock.html">S40 在庫照会(S41 入出庫履歴)</a><a href="receipt-summary.html">S42 入庫集計</a><a href="issue-summary.html">S43 出庫集計</a></div></div><div class="dd"><span class="ddlabel" tabindex="0">マスター</span><div class="ddmenu"><a href="parts.html">S50 部品マスター</a><a href="supplier-parts.html">S51 仕入部品マスター</a><a href="suppliers.html">S52 仕入先マスター</a><a href="exchange-rates.html">S53 為替マスター</a><a href="places-warehouses.html">S54 倉庫・出庫先(工場)マスター</a><a href="employees.html">S55 社員マスター</a><a href="categories-packages.html">S56 区分マスター</a></div></div><div class="dd"><span class="ddlabel" tabindex="0">その他</span><div class="ddmenu"><a href="import.html">S57 CSV一括取込</a><a href="mails.html">S58 メール送信ログ</a></div></div></nav>
+  <form class="logout"><span>佐藤 健一</span><button type="button" tabindex="-1">ログアウト</button></form>
+  
+</header>
+<main>
+  
+  
+<h1>S58 メールの内容</h1>
+<section class="card">
+  <table class="grid">
+    
+    <colgroup><col style="width: 8em;"><col></colgroup>
+    <tbody style="white-space: normal;">
+      <tr><th style="white-space: nowrap;">日時</th><td>2026/12/13 21:03</td></tr>
+      <tr><th>発注番号</th><td>PO26120021</td></tr>
+      <tr><th>宛先</th><td>sup028@example.com</td></tr>
+      <tr><th>件名</th><td>【発注】PO26120021</td></tr>
+      <tr><th>結果</th><td>未送信(テスト)</td></tr>
+      
+    </tbody>
+  </table>
+  <h2>本文</h2>
+  <div style="white-space: pre-wrap; overflow-wrap: anywhere;">見本仕入先28 株式会社 御中
+
+下記のとおり発注します。仕入先画面で受注の入力をお願いします。
+
+発注番号: PO26120021
+発注日: 2026/12/13
+担当: 佐藤 健一
+
+  SUP028-P0045 スイッチ トグル  3 ケース  単価 ¥11,119.61  金額 ¥33,358.83  希望納期 2026/12/20
+  SUP028-P0049 リレー DC12V 2c  3 ケース  単価 ¥27,078.43  金額 ¥81,235.29  希望納期 2026/12/18
+
+合計: ¥114,594.12
+備考: なし
+</div>
+  <div class="actions" style="margin-top: 16px;">
+    
+    <a class="btn" href="mails.html">一覧へ戻る</a>
+  </div>
+  
+</section>
+
+</main>
+
+
+
+
+<script src="mihon.js"></script></body></html>

@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>発注照会・発注確定 - 電気部品 在庫管理(テスト)</title>
+  <link rel="stylesheet" href="style.css">
+<style>input,select,textarea,button:not(.close),label{pointer-events:none}.mihon{background:#fff3cd;border-bottom:1px solid #e0a800;padding:6px 16px;font-size:14px;text-align:center}.mihon a{margin-right:16px;font-weight:700}</style></head>
+<body><div class="mihon"><a href="#" data-mihon-back="">← 前の画面に戻る</a>これは見るだけの見本です。画面の移動だけできます。データはすべて架空のサンプルです。</div>
+<header class="top">
+  <a class="brand" href="menu.html">電気部品 在庫管理 <span class="badge">テスト</span></a>
+  
+  <nav><a href="menu.html">メニュー</a><div class="dd"><span class="ddlabel" tabindex="0">発注</span><div class="ddmenu"><a href="order-candidates.html">S10 発注(S11 発注予定一覧)</a><a href="orders.html">S12 発注照会・発注確定</a><a href="cancellations.html">S13 打ち切り申請・承認</a></div></div><div class="dd"><span class="ddlabel" tabindex="0">入出庫</span><div class="ddmenu"><a href="receipts.html">S20 入庫予定一覧・入庫登録</a><a href="receipt-history.html">S21 入庫照会(S22 返品登録)</a><a href="issues.html">S30 出庫処理</a><a href="transfers.html">S31 移動処理</a><a href="disposals.html">S32 廃棄処理</a><a href="stock-history.html">S33 出庫・移動・廃棄照会</a></div></div><div class="dd"><span class="ddlabel" tabindex="0">帳票</span><div class="ddmenu"><a href="stock.html">S40 在庫照会(S41 入出庫履歴)</a><a href="receipt-summary.html">S42 入庫集計</a><a href="issue-summary.html">S43 出庫集計</a></div></div><div class="dd"><span class="ddlabel" tabindex="0">マスター</span><div class="ddmenu"><a href="parts.html">S50 部品マスター</a><a href="supplier-parts.html">S51 仕入部品マスター</a><a href="suppliers.html">S52 仕入先マスター</a><a href="exchange-rates.html">S53 為替マスター</a><a href="places-warehouses.html">S54 倉庫・出庫先(工場)マスター</a><a href="employees.html">S55 社員マスター</a><a href="categories-packages.html">S56 区分マスター</a></div></div><div class="dd"><span class="ddlabel" tabindex="0">その他</span><div class="ddmenu"><a href="import.html">S57 CSV一括取込</a><a href="mails.html">S58 メール送信ログ</a></div></div></nav>
+  <form class="logout"><span>佐藤 健一</span><button type="button" tabindex="-1">ログアウト</button></form>
+  
+</header>
+<main>
+  
+  
+<h1 style="margin-bottom: 8px;">S12 発注照会・発注確定</h1>
+
+<p class="muted" style="margin: 0 0 8px; font-size: 13px;">発注番号を押すと、詳細が出ます。仕入先が受注確定した発注は、納入予定を確認して「発注確定」か「差戻し」をします。</p>
+<div class="toolbar">
+  <form class="inline">
+    <input type="date" name="date_from" value="" title="発注日(開始)" tabindex="-1"> 〜
+    <input type="date" name="date_to" value="" title="発注日(終了)" tabindex="-1">
+    <select name="supplier" tabindex="-1">
+      <option value="">仕入先:すべて</option>
+      <option value="SUP001">SUP001 見本仕入先01 株式会社</option><option value="SUP003">SUP003 Sample Supplier 03</option><option value="SUP004">SUP004 見本仕入先04 株式会社</option><option value="SUP005">SUP005 見本仕入先05 株式会社</option><option value="SUP006">SUP006 Sample Supplier 06</option><option value="SUP007">SUP007 見本仕入先07 株式会社</option><option value="SUP008">SUP008 見本仕入先08 株式会社</option><option value="SUP009">SUP009 Sample Supplier 09</option><option value="SUP010">SUP010 見本仕入先10 株式会社</option><option value="SUP011">SUP011 見本仕入先11 株式会社</option><option value="SUP012">SUP012 Sample Supplier 12</option><option value="SUP014">SUP014 見本仕入先14 株式会社</option><option value="SUP015">SUP015 Sample Supplier 15</option><option value="SUP016">SUP016 見本仕入先16 株式会社</option><option value="SUP020">SUP020 見本仕入先20 株式会社</option><option value="SUP021">SUP021 Sample Supplier 21</option><option value="SUP023">SUP023 見本仕入先23 株式会社</option><option value="SUP025">SUP025 見本仕入先25 株式会社</option><option value="SUP027">SUP027 Sample Supplier 27</option><option value="SUP028">SUP028 見本仕入先28 株式会社</option><option value="SUP029">SUP029 見本仕入先29 株式会社</option><option value="SUP030">SUP030 Sample Supplier 30</option>
+    </select>
+    <input name="part" value="" placeholder="部品コード・部品名" style="width: 11em" tabindex="-1">
+    <select name="status" tabindex="-1">
+      <option value="">状態:すべて</option>
+      <option value="発注済">発注済</option><option value="受注">受注</option><option value="受注確定">受注確定</option><option value="発注確定">発注確定</option><option value="一部入庫">一部入庫</option><option value="完了">完了</option><option value="取消">取消</option>
+    </select>
+    
+    
+    <button type="button" tabindex="-1">検索</button>
+  </form>
+  <form class="inline csv" id="csvform">
+    
+    
+    
+    
+    <select name="scope" title="CSVに出す範囲" tabindex="-1">
+      <option value="all">CSV:全頁</option>
+      <option value="page">CSV:この頁(第1頁)</option>
+      <option value="range">CSV:頁を指定</option>
+    </select>
+    <span class="rng"><input type="number" name="from_page" value="1" min="1" max="2" class="pg" tabindex="-1"> 〜
+      <input type="number" name="to_page" value="2" min="1" max="2" class="pg" tabindex="-1"> 頁</span>
+    <button type="button" tabindex="-1">出力</button>
+  </form>
+</div>
+
+
+
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; column-gap: 24px; margin: 12px 0 2px;">
+  <p class="muted" style="margin: 0;">全 40 件(20 件ずつ表示)</p>
+  <div class="pager" style="margin-top: 0;">
+  
+  <span>1 / 2 頁</span>
+  <a title="見本では開けません">次へ</a><a title="見本では開けません">最後</a>
+</div>
+</div>
+<div class="gridwrap" id="orderwrap">
+<table class="grid">
+  <thead><tr>
+    
+    <th><a class="sort" title="見本では開けません">発注番号</a></th>
+    
+    <th><a class="sort" title="見本では開けません">仕入先</a></th>
+    
+    <th><a class="sort" title="見本では開けません">発注日 ▼</a></th>
+    
+    <th>状態</th><th>受注確定</th><th class="num">発注残の明細</th><th>希望納期との差</th></tr></thead>
+  <tbody>
+  
+    <tr class="">
+      <td><a href="d-orders-001.html">PO26120024</a></td>
+      <td>SUP010 見本仕入先10 株式会社</td>
+      <td>2026/12/14</td>
+      <td>発注済</td>
+      <td></td>
+      <td class="num">1</td>
+      <td>—</td>
+    </tr>
+  
+    <tr class="">
+      <td><a href="d-orders-002.html">PO26120023</a></td>
+      <td>SUP008 見本仕入先08 株式会社</td>
+      <td>2026/12/14</td>
+      <td>発注済</td>
+      <td></td>
+      <td class="num">1</td>
+      <td>—</td>
+    </tr>
+  
+    <tr class="">
+      <td><a href="d-orders-003.html">PO26120021</a></td>
+      <td>SUP028 見本仕入先28 株式会社</td>
+      <td>2026/12/13</td>
+      <td>発注済</td>
+      <td></td>
+      <td class="num">2</td>
+      <td>—</td>
+    </tr>
+  
+    <tr class="">
+      <td><a href="d-orders-004.html">PO26120020</a></td>
+      <td>SUP009 Sample Supplier 09</td>
+      <td>2026/12/13</td>
+      <td>発注済</td>
+      <td></td>
+      <td class="num">1</td>
+      <td>—</td>
+    </tr>
+  
+    <tr class="">
+      <td><a href="d-orders-005.html">PO26120019</a></td>
+      <td>SUP006 Sample Supplier 06</td>
+      <td>2026/12/13</td>
+      <td>発注済</td>
+      <td></td>
+      <td class="num">1</td>
+      <td>—</td>
+    </tr>
+  
+    <tr class="">
+      <td><a href="d-orders-006.html">PO26120018</a></td>
+      <td>SUP006 Sample Supplier 06</td>
+      <td>2026/12/13</td>
+      <td>発注済</td>
+      <td></td>
+      <td class="num">1</td>
+      <td>—</td>
+    </tr>
+  
+    <tr class="">
+      <td><a href="d-orders-007.html">PO26120017</a></td>
+      <td>SUP023 見本仕入先23 株式会社</td>
+      <td>2026/12/13</td>
+      <td>発注済</td>
+      <td></td>
+      <td class="num">1</td>
+      <td>—</td>
+    </tr>
+  
+    <tr class="">
+      <td><a href="d-orders-008.html">PO26120016</a></td>
+      <td>SUP001 見本仕入先01 株式会社</td>
+      <td>2026/12/13</td>
+      <td>受注確定</td>
+      <td>12/16 12:27</td>
+      <td class="num">1</td>
+      <td class="low" style="text-align: left">最大 3 日遅れ</td>
+    </tr>
+  
+    <tr class="">
+      <td><a href="d-orders-009.html">PO26120015</a></td>
+      <td>SUP012 Sample Supplier 12</td>
+      <td>2026/12/13</td>
+      <td>発注済</td>
+      <td></td>
+      <td class="num">1</td>
+      <td>—</td>
+    </tr>
+  
+    <tr class="">
+      <td><a href="d-orders-010.html">PO26120014</a></td>
+      <td>SUP023 見本仕入先23 株式会社</td>
+      <td>2026/12/13</td>
+      <td>発注済</td>
+      <td></td>
+      <td class="num">1</td>
+      <td>—</td>
+    </tr>
+  
+    <tr class="">
+      <td><a href="d-orders-011.html">PO26120013</a></td>
+      <td>SUP004 見本仕入先04 株式会社</td>
+      <td>2026/12/13</td>
+      <td>発注済</td>
+      <td></td>
+      <td class="num">1</td>
+      <td>—</td>
+    </tr>
+  
+    <tr class="">
+      <td><a href="d-orders-012.html">PO26120012</a></td>
+      <td>SUP003 Sample Supplier 03</td>
+      <td>2026/12/13</td>
+      <td>発注済</td>
+      <td></td>
+      <td class="num">1</td>
+      <td>—</td>
+    </tr>
+  
+    <tr class="">
+      <td><a href="d-orders-013.html">PO26120011</a></td>
+      <td>SUP001 見本仕入先01 株式会社</td>
+      <td>2026/12/13</td>
+      <td>発注済</td>
+      <td></td>
+      <td class="num">1</td>
+      <td>—</td>
+    </tr>
+  
+    <tr class="current">
+      <td><a href="d-orders-014.html">PO26120010</a></td>
+      <td>SUP005 見本仕入先05 株式会社</td>
+      <td>2026/12/12</td>
+      <td>発注済</td>
+      <td></td>
+      <td class="num">2</td>
+      <td>—</td>
+    </tr>
+  
+    <tr class="">
+      <td><a href="d-orders-015.html">PO26120009</a></td>
+      <td>SUP028 見本仕入先28 株式会社</td>
+      <td>2026/12/11</td>
+      <td>発注済</td>
+      <td></td>
+      <td class="num">2</td>
+      <td>—</td>
+    </tr>
+  
+    <tr class="">
+      <td><a href="d-orders-016.html">PO26120008</a></td>
+      <td>SUP021 Sample Supplier 21</td>
+      <td>2026/12/10</td>
+      <td>受注</td>
+      <td></td>
+      <td class="num">1</td>
+      <td class="low" style="text-align: left">最大 8 日遅れ</td>
+    </tr>
+  
+    <tr class="">
+      <td><a href="d-orders-017.html">PO26120007</a></td>
+      <td>SUP027 Sample Supplier 27</td>
+      <td>2026/12/10</td>
+      <td>受注</td>
+      <td></td>
+      <td class="num">2</td>
+      <td>—</td>
+    </tr>
+  
+    <tr class="">
+      <td><a href="d-orders-018.html">PO26120006</a></td>
+      <td>SUP007 見本仕入先07 株式会社</td>
+      <td>2026/12/09</td>
+      <td>受注確定</td>
+      <td>12/11 14:00</td>
+      <td class="num">2</td>
+      <td class="low" style="text-align: left">最大 5 日遅れ</td>
+    </tr>
+  
+    <tr class="">
+      <td><a href="d-orders-019.html">PO26120005</a></td>
+      <td>SUP021 Sample Supplier 21</td>
+      <td>2026/12/08</td>
+      <td>受注確定</td>
+      <td>12/10 14:00</td>
+      <td class="num">1</td>
+      <td class="low" style="text-align: left">最大 6 日遅れ</td>
+    </tr>
+  
+    <tr class="">
+      <td><a href="d-orders-020.html">PO26120004</a></td>
+      <td>SUP004 見本仕入先04 株式会社</td>
+      <td>2026/12/06</td>
+      <td>発注確定</td>
+      <td>12/08 14:00</td>
+      <td class="num">2</td>
+      <td class="low" style="text-align: left">最大 19 日遅れ</td>
+    </tr>
+  
+  </tbody>
+</table>
+</div>
+<div class="pager">
+  
+  <span>1 / 2 頁</span>
+  <a title="見本では開けません">次へ</a><a title="見本では開けません">最後</a>
+</div>
+
+
+<dialog class="card popup" id="detail" data-close="orders.html">
+  <a class="close" title="見本では開けません">×</a>
+  
+  <h2>PO26120010　SUP005 見本仕入先05 株式会社　<span class="status">発注済</span>
+    <a class="btn sheetlink" rel="noopener" title="見本では開けません">発注書</a></h2>
+  <ol class="steps">
+    <li class="done">① 発注 12/12(佐藤 健一)</li>
+    <li class="">② 受注 </li>
+    <li class="">③ 受注確定 </li>
+    <li class="">④ 発注確定 </li>
+  </ol>
+  
+  
+
+  
+  <form id="editform" data-no="PO26120010" novalidate="">
+    
+    
+  </form>
+  
+  <div class="linesbox">
+  <table class="grid lines edit">
+    <thead><tr><th>行</th><th>社内部品／仕入先部品</th><th>発注数(ケース)</th><th class="num">ケース単価</th><th>希望納期</th><th>外す</th></tr></thead>
+    <tbody>
+    
+      <tr class="">
+        <td>1</td>
+        <td>P0031 LED 赤 3mm<br><span class="muted">SUP005-P0031 LED 赤 3mm</span></td>
+        <td><div class="cellrow"><input form="editform" name="qty_60" value="8" data-int="" class="num qty" tabindex="-1"><span class="field-msg error"></span></div>
+          <span class="muted">最低 2</span></td>
+        <td class="num">¥2,071.39</td>
+        <td><div class="cellrow"><input type="date" form="editform" name="date_60" value="2026-12-19" class="date" tabindex="-1"><span class="field-msg error"></span></div>
+          <span class="muted">変える場合は 2026/12/25 以降</span></td>
+        <td><input type="checkbox" form="editform" name="remove_60" value="1" class="remove" aria-label="1 行目を外す" tabindex="-1"></td>
+      </tr>
+    
+      <tr class="">
+        <td>2</td>
+        <td>P0005 抵抗器 47kΩ 1/8W<br><span class="muted">SUP005-P0005 抵抗器 47kΩ 1/8W</span></td>
+        <td><div class="cellrow"><input form="editform" name="qty_61" value="7" data-int="" class="num qty" tabindex="-1"><span class="field-msg error"></span></div>
+          <span class="muted">最低 2</span></td>
+        <td class="num">¥10,948.99</td>
+        <td><div class="cellrow"><input type="date" form="editform" name="date_61" value="2026-12-19" class="date" tabindex="-1"><span class="field-msg error"></span></div>
+          <span class="muted">変える場合は 2026/12/25 以降</span></td>
+        <td><input type="checkbox" form="editform" name="remove_61" value="1" class="remove" aria-label="2 行目を外す" tabindex="-1"></td>
+      </tr>
+    
+    </tbody>
+  </table>
+  </div>
+  <p style="margin: 8px 0 0; text-align: right;">合計 ¥93,214.05<span class="muted" style="font-size: 13px;">(登録してある内容の金額。単価は参考)</span></p>
+  <p class="muted" style="margin: 0 0 8px; font-size: 13px;">希望納期を変えた行は、その日の単価に直ります。部品の追加はできません(別の発注を作ってください)。</p>
+  <label style="font-size: 13px;">備考(500 文字まで)
+    <textarea form="editform" name="remarks" rows="2" maxlength="500" tabindex="-1"></textarea></label>
+  <form id="actionform" data-no="PO26120010">
+    
+    
+  </form>
+  <div class="actions">
+    <button type="button" form="editform" class="primary" id="editsave" tabindex="-1">訂正を登録</button>
+    <span class="spacer"></span>
+    <button type="button" form="actionform" class="danger" data-confirm="を取り消します。元に戻せません。よろしいですか?" tabindex="-1">発注を取消</button>
+  </div>
+  
+
+  <h2 style="margin-top: 16px;">送ったメールの記録</h2>
+  <div class="mailbox">
+  
+    <div style="font-size: 13px;">2026/12/12 13:57　<a title="見本では開けません">【発注のお知らせ】PO26120010</a>　<span class="muted">未送信(テスト)</span></div>
+  
+  </div>
+</dialog>
+
+
+</main>
+
+
+
+
+<script src="mihon.js"></script></body></html>

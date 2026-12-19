@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>メニュー - 電気部品 在庫管理(テスト)</title>
+  <link rel="stylesheet" href="style.css">
+<style>input,select,textarea,button:not(.close),label{pointer-events:none}.mihon{background:#fff3cd;border-bottom:1px solid #e0a800;padding:6px 16px;font-size:14px;text-align:center}.mihon a{margin-right:16px;font-weight:700}</style></head>
+<body><div class="mihon">これは見るだけの見本です。画面の移動だけできます。データはすべて架空のサンプルです。</div>
+<header class="top">
+  <a class="brand" href="menu.html">電気部品 在庫管理 <span class="badge">テスト</span></a>
+  
+  <nav><a href="menu.html">メニュー</a><div class="dd"><span class="ddlabel" tabindex="0">発注</span><div class="ddmenu"><a href="order-candidates.html">S10 発注(S11 発注予定一覧)</a><a href="orders.html">S12 発注照会・発注確定</a><a href="cancellations.html">S13 打ち切り申請・承認</a></div></div><div class="dd"><span class="ddlabel" tabindex="0">入出庫</span><div class="ddmenu"><a href="receipts.html">S20 入庫予定一覧・入庫登録</a><a href="receipt-history.html">S21 入庫照会(S22 返品登録)</a><a href="issues.html">S30 出庫処理</a><a href="transfers.html">S31 移動処理</a><a href="disposals.html">S32 廃棄処理</a><a href="stock-history.html">S33 出庫・移動・廃棄照会</a></div></div><div class="dd"><span class="ddlabel" tabindex="0">帳票</span><div class="ddmenu"><a href="stock.html">S40 在庫照会(S41 入出庫履歴)</a><a href="receipt-summary.html">S42 入庫集計</a><a href="issue-summary.html">S43 出庫集計</a></div></div><div class="dd"><span class="ddlabel" tabindex="0">マスター</span><div class="ddmenu"><a href="parts.html">S50 部品マスター</a><a href="supplier-parts.html">S51 仕入部品マスター</a><a href="suppliers.html">S52 仕入先マスター</a><a href="exchange-rates.html">S53 為替マスター</a><a href="places-warehouses.html">S54 倉庫・出庫先(工場)マスター</a><a href="employees.html">S55 社員マスター</a><a href="categories-packages.html">S56 区分マスター</a></div></div><div class="dd"><span class="ddlabel" tabindex="0">その他</span><div class="ddmenu"><a href="import.html">S57 CSV一括取込</a><a href="mails.html">S58 メール送信ログ</a></div></div></nav>
+  <form class="logout"><span>佐藤 健一</span><button type="button" tabindex="-1">ログアウト</button></form>
+  
+</header>
+<main>
+  
+  
+<h1>メニュー</h1>
+<div class="counts">
+  <div class="count"><b>15</b><span>発注候補(部品)</span></div>
+  <div class="count"><b>0</b><span>本日の入庫予定</span></div>
+  <div class="count"><b>1</b><span>打ち切り申請(申請中)</span></div>
+  <div class="count"><b>14</b><span>受注未確認</span></div>
+  <div class="count"><b>3</b><span>発注確定待ち</span></div>
+</div>
+
+<section class="card">
+  <h2>発注</h2>
+  <ul class="menu-list">
+    
+    <li><a href="order-candidates.html">S10 発注(S11 発注予定一覧)</a></li>
+    
+    <li><a href="orders.html">S12 発注照会・発注確定</a></li>
+    
+    <li><a href="cancellations.html">S13 打ち切り申請・承認</a></li>
+    
+  </ul>
+</section>
+
+<section class="card">
+  <h2>入庫・出庫</h2>
+  <ul class="menu-list">
+    
+    <li><a href="receipts.html">S20 入庫予定一覧・入庫登録</a></li>
+    
+    <li><a href="receipt-history.html">S21 入庫照会(S22 返品登録)</a></li>
+    
+    <li><a href="issues.html">S30 出庫処理</a></li>
+    
+    <li><a href="transfers.html">S31 移動処理</a></li>
+    
+    <li><a href="disposals.html">S32 廃棄処理</a></li>
+    
+    <li><a href="stock-history.html">S33 出庫・移動・廃棄照会</a></li>
+    
+  </ul>
+</section>
+
+<section class="card">
+  <h2>在庫・帳票</h2>
+  <ul class="menu-list">
+    
+    <li><a href="stock.html">S40 在庫照会(S41 入出庫履歴)</a></li>
+    
+    <li><a href="receipt-summary.html">S42 入庫集計</a></li>
+    
+    <li><a href="issue-summary.html">S43 出庫集計</a></li>
+    
+  </ul>
+</section>
+
+<section class="card">
+  <h2>マスター</h2>
+  <ul class="menu-list">
+    
+    <li><a href="parts.html">S50 部品マスター</a></li>
+    
+    <li><a href="supplier-parts.html">S51 仕入部品マスター</a></li>
+    
+    <li><a href="suppliers.html">S52 仕入先マスター</a></li>
+    
+    <li><a href="exchange-rates.html">S53 為替マスター</a></li>
+    
+    <li><a href="places-warehouses.html">S54 倉庫・出庫先(工場)マスター</a></li>
+    
+    <li><a href="employees.html">S55 社員マスター</a></li>
+    
+    <li><a href="categories-packages.html">S56 区分マスター</a></li>
+    
+    <li><a href="import.html">S57 CSV一括取込</a></li>
+    
+    <li><a href="mails.html">S58 メール送信ログ</a></li>
+    
+  </ul>
+</section>
+
+<section class="card">
+  <h2>仕入先画面</h2>
+  <ul class="menu-list">
+    
+    <li><a title="見本では開けません">P01 ログイン</a></li>
+    
+    <li><a href="sup-orders.html">P02 受注一覧</a></li>
+    
+  </ul>
+</section>
+
+
+</main>
+
+
+
+
+<script src="mihon.js"></script></body></html>

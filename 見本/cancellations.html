@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>打ち切り申請・承認 - 電気部品 在庫管理(テスト)</title>
+  <link rel="stylesheet" href="style.css">
+<style>input,select,textarea,button:not(.close),label{pointer-events:none}.mihon{background:#fff3cd;border-bottom:1px solid #e0a800;padding:6px 16px;font-size:14px;text-align:center}.mihon a{margin-right:16px;font-weight:700}</style></head>
+<body><div class="mihon">これは見るだけの見本です。画面の移動だけできます。データはすべて架空のサンプルです。</div>
+<header class="top">
+  <a class="brand" href="menu.html">電気部品 在庫管理 <span class="badge">テスト</span></a>
+  
+  <nav><a href="menu.html">メニュー</a><div class="dd"><span class="ddlabel" tabindex="0">発注</span><div class="ddmenu"><a href="order-candidates.html">S10 発注(S11 発注予定一覧)</a><a href="orders.html">S12 発注照会・発注確定</a><a href="cancellations.html">S13 打ち切り申請・承認</a></div></div><div class="dd"><span class="ddlabel" tabindex="0">入出庫</span><div class="ddmenu"><a href="receipts.html">S20 入庫予定一覧・入庫登録</a><a href="receipt-history.html">S21 入庫照会(S22 返品登録)</a><a href="issues.html">S30 出庫処理</a><a href="transfers.html">S31 移動処理</a><a href="disposals.html">S32 廃棄処理</a><a href="stock-history.html">S33 出庫・移動・廃棄照会</a></div></div><div class="dd"><span class="ddlabel" tabindex="0">帳票</span><div class="ddmenu"><a href="stock.html">S40 在庫照会(S41 入出庫履歴)</a><a href="receipt-summary.html">S42 入庫集計</a><a href="issue-summary.html">S43 出庫集計</a></div></div><div class="dd"><span class="ddlabel" tabindex="0">マスター</span><div class="ddmenu"><a href="parts.html">S50 部品マスター</a><a href="supplier-parts.html">S51 仕入部品マスター</a><a href="suppliers.html">S52 仕入先マスター</a><a href="exchange-rates.html">S53 為替マスター</a><a href="places-warehouses.html">S54 倉庫・出庫先(工場)マスター</a><a href="employees.html">S55 社員マスター</a><a href="categories-packages.html">S56 区分マスター</a></div></div><div class="dd"><span class="ddlabel" tabindex="0">その他</span><div class="ddmenu"><a href="import.html">S57 CSV一括取込</a><a href="mails.html">S58 メール送信ログ</a></div></div></nav>
+  <form class="logout"><span>佐藤 健一</span><button type="button" tabindex="-1">ログアウト</button></form>
+  
+</header>
+<main>
+  
+  
+<h1 style="margin-bottom: 8px;">S13 打ち切り申請・承認</h1>
+<p style="margin: 0 0 8px;">承認・却下待ちの申請が <b>1</b> 件あります。<a title="見本では開けません">申請中だけを表示</a></p>
+<div class="toolbar">
+  <form class="inline">
+    <input name="q" value="" placeholder="発注番号・部品・仕入先で検索" class="qbox" tabindex="-1">
+    <select name="status" tabindex="-1">
+      <option value="">状態:すべて</option>
+      <option value="申請中">申請中</option><option value="承認">承認</option><option value="却下">却下</option>
+    </select>
+    
+    
+    <button type="button" tabindex="-1">検索</button>
+  </form>
+  <a class="btn primary" title="見本では開けません">社内から打ち切りを登録</a>
+  <form class="inline csv" id="csvform">
+    
+    
+    
+    
+    
+    <select name="scope" title="CSVに出す範囲" tabindex="-1">
+      <option value="all">CSV:全頁</option>
+      <option value="page">CSV:この頁(第1頁)</option>
+      <option value="range">CSV:頁を指定</option>
+    </select>
+    <span class="rng"><input type="number" name="from_page" value="1" min="1" max="1" class="pg" tabindex="-1"> 〜
+      <input type="number" name="to_page" value="1" min="1" max="1" class="pg" tabindex="-1"> 頁</span>
+    <button type="button" tabindex="-1">出力</button>
+  </form>
+</div>
+
+
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; column-gap: 24px; margin: 12px 0 2px;">
+  <p class="muted" style="margin: 0;">全 3 件(20 件ずつ表示)　現在の頁 <b>1</b> / 1</p>
+  <div class="pager" style="margin-top: 0;">
+  
+  <span>1 / 1 頁</span>
+  
+</div>
+</div>
+<div class="gridwrap">
+<table class="grid">
+  <thead><tr>
+    <th style="white-space: nowrap;">状態</th>
+    <th><a class="sort" title="見本では開けません">申請日時</a></th>
+    <th><a class="sort" title="見本では開けません">発注番号</a></th>
+    <th>仕入先</th><th>部品</th><th class="num" style="white-space: nowrap;">発注残</th><th class="num" style="white-space: nowrap;">申請数</th><th>理由</th><th>申請者</th><th>処理</th></tr></thead>
+  <tbody>
+  
+    <tr class="">
+      <td style="white-space: nowrap;">申請中</td>
+      <td style="white-space: nowrap;">2026/12/11 13:00</td>
+      <td>PO26120001　1 行目</td>
+      <td>SUP029 見本仕入先29 株式会社</td>
+      <td>P0016 トランジスタ 2SC1815</td>
+      <td class="num">5</td>
+      <td class="num">1</td>
+      <td>原材料不足のため、1ケース分の打ち切りをお願いします。</td>
+      <td>SUP029A(仕入先)</td>
+      <td class="ops">
+        
+          
+          <form style="display: inline;">
+            <button type="button" class="primary" tabindex="-1">承認</button>
+          </form>
+          
+          <a title="見本では開けません">却下</a>
+          
+        
+      </td>
+    </tr>
+  
+    <tr class="inactive">
+      <td style="white-space: nowrap;">承認</td>
+      <td style="white-space: nowrap;">2026/12/15 17:29</td>
+      <td>PO26120004　2 行目</td>
+      <td>SUP004 見本仕入先04 株式会社</td>
+      <td>P0014 ダイオード BAT54</td>
+      <td class="num">1</td>
+      <td class="num">4</td>
+      <td>都合により</td>
+      <td>佐藤 健一(社内)</td>
+      <td class="ops">
+        
+          佐藤 健一　2026/12/15 17:29
+          
+        
+      </td>
+    </tr>
+  
+    <tr class="inactive">
+      <td style="white-space: nowrap;">却下</td>
+      <td style="white-space: nowrap;">2026/12/04 10:00</td>
+      <td>PO26120002　1 行目</td>
+      <td>SUP020 見本仕入先20 株式会社</td>
+      <td>P0050 リレー DC5V 2c</td>
+      <td class="num">8</td>
+      <td class="num">1</td>
+      <td>生産終了予定のため打ち切り希望。</td>
+      <td>SUP020A(仕入先)</td>
+      <td class="ops">
+        
+          佐藤 健一　2026/12/05 09:00
+          <div class="muted">却下の理由: 納期調整で対応をお願いします。</div>
+        
+      </td>
+    </tr>
+  
+  </tbody>
+</table>
+</div>
+<div class="pager">
+  
+  <span>1 / 1 頁</span>
+  
+</div>
+
+</main>
+
+
+
+
+<script src="mihon.js"></script></body></html>

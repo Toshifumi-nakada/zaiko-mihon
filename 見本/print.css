@@ -1,0 +1,35 @@
+/* 発注書(A4 縦)。画面でも紙でも同じ形 */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: OhmFix, "Yu Gothic UI", "Meiryo", sans-serif; background: #e9edf2; color: #111; font-size: 13px; }
+.tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; max-width: 210mm; margin: 12px auto; padding: 0 8px; }
+.tools button { padding: 7px 16px; border: 1px solid #8fa0b3; background: #fff; border-radius: 4px; font-size: 14px; cursor: pointer; }
+.sheet { width: 210mm; max-width: 100%; min-height: 297mm; margin: 0 auto 24px; padding: 18mm 16mm; background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.18); }
+h1 { text-align: center; font-size: 24px; letter-spacing: .5em; margin: 0 0 24px; }
+p { margin: 0 0 6px; }
+.head { display: flex; justify-content: space-between; gap: 24px; }
+.to { font-size: 17px; border-bottom: 1px solid #111; padding-bottom: 4px; margin-bottom: 14px; }
+.from { text-align: right; }
+.company { font-size: 16px; font-weight: 700; margin-top: 12px; }
+.total { font-size: 16px; margin: 20px 0 10px; }
+.total b { font-size: 20px; border-bottom: 2px solid #111; padding: 0 12px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { border: 1px solid #555; padding: 5px 8px; text-align: left; vertical-align: top; }
+th { background: #eef1f5; white-space: nowrap; }
+.num { text-align: right; white-space: nowrap; }
+thead { display: table-header-group; } /* 2 枚目以降にも見出しを出す */
+tr { break-inside: avoid; }
+.note { margin-top: 6px; font-size: 11px; color: #444; }
+.remarks { border: 1px solid #555; min-height: 22mm; padding: 6px 8px; margin-top: 14px; white-space: pre-wrap; break-inside: avoid; }
+.remarks span { display: block; font-weight: 700; }
+.cancelled { color: #b3261e; border: 3px solid #b3261e; text-align: center; font-size: 18px; font-weight: 700; padding: 6px; }
+@media print {
+  @page { size: A4; margin: 14mm 12mm; }
+  body { background: #fff; }
+  .tools { display: none; }
+  .sheet { width: auto; min-height: 0; margin: 0; padding: 0; box-shadow: none; }
+  th, .cancelled { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* 見本用:太字の Ω が別の字に見えるのを防ぐ(Ω だけ別の文字で表示する) */
+@font-face { font-family: OhmFix; font-weight: 100 500; src: local("Segoe UI"), local("Arial"); unicode-range: U+03A9, U+2126; }
+@font-face { font-family: OhmFix; font-weight: 600 900; src: local("Segoe UI Bold"), local("Arial Bold"); unicode-range: U+03A9, U+2126; }

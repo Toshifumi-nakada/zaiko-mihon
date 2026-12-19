@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>出庫処理 - 電気部品 在庫管理(テスト)</title>
+  <link rel="stylesheet" href="style.css">
+<style>input,select,textarea,button:not(.close),label{pointer-events:none}.mihon{background:#fff3cd;border-bottom:1px solid #e0a800;padding:6px 16px;font-size:14px;text-align:center}.mihon a{margin-right:16px;font-weight:700}</style></head>
+<body><div class="mihon">これは見るだけの見本です。画面の移動だけできます。データはすべて架空のサンプルです。</div>
+<header class="top">
+  <a class="brand" href="menu.html">電気部品 在庫管理 <span class="badge">テスト</span></a>
+  
+  <nav><a href="menu.html">メニュー</a><div class="dd"><span class="ddlabel" tabindex="0">発注</span><div class="ddmenu"><a href="order-candidates.html">S10 発注(S11 発注予定一覧)</a><a href="orders.html">S12 発注照会・発注確定</a><a href="cancellations.html">S13 打ち切り申請・承認</a></div></div><div class="dd"><span class="ddlabel" tabindex="0">入出庫</span><div class="ddmenu"><a href="receipts.html">S20 入庫予定一覧・入庫登録</a><a href="receipt-history.html">S21 入庫照会(S22 返品登録)</a><a href="issues.html">S30 出庫処理</a><a href="transfers.html">S31 移動処理</a><a href="disposals.html">S32 廃棄処理</a><a href="stock-history.html">S33 出庫・移動・廃棄照会</a></div></div><div class="dd"><span class="ddlabel" tabindex="0">帳票</span><div class="ddmenu"><a href="stock.html">S40 在庫照会(S41 入出庫履歴)</a><a href="receipt-summary.html">S42 入庫集計</a><a href="issue-summary.html">S43 出庫集計</a></div></div><div class="dd"><span class="ddlabel" tabindex="0">マスター</span><div class="ddmenu"><a href="parts.html">S50 部品マスター</a><a href="supplier-parts.html">S51 仕入部品マスター</a><a href="suppliers.html">S52 仕入先マスター</a><a href="exchange-rates.html">S53 為替マスター</a><a href="places-warehouses.html">S54 倉庫・出庫先(工場)マスター</a><a href="employees.html">S55 社員マスター</a><a href="categories-packages.html">S56 区分マスター</a></div></div><div class="dd"><span class="ddlabel" tabindex="0">その他</span><div class="ddmenu"><a href="import.html">S57 CSV一括取込</a><a href="mails.html">S58 メール送信ログ</a></div></div></nav>
+  <form class="logout"><span>佐藤 健一</span><button type="button" tabindex="-1">ログアウト</button></form>
+  
+</header>
+<main>
+  
+  
+<style>
+.s30 h1 { margin: 0 0 4px; }
+.s30 .note { font-size: 12px; color: #5b6b7c; margin: 0 0 8px; }
+.s30 .head { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 18px; margin-bottom: 8px; }
+.s30 .head .f { display: flex; flex-direction: column; gap: 2px; font-size: 13px; }
+.s30 .head input, .s30 .head select { box-sizing: border-box; height: 36px; margin: 0; width: auto; max-width: none; padding: 5px 8px; font-size: 14px; }
+.s30 .grid td, .s30 .grid th { padding-left: 6px; padding-right: 6px; white-space: nowrap; }
+.s30 .grid td.nm { white-space: normal; min-width: 9em; }
+.s30 .grid input { display: inline-block; vertical-align: middle; box-sizing: border-box; height: 30px; margin: 0; width: auto; max-width: none; padding: 2px 6px; font-size: 14px; }
+.s30 .grid input.part { width: 10em; }
+.s30 .grid input.qty { width: 8em; text-align: right; }
+.s30 .grid button { padding: 3px 10px; font-size: 13px; }
+.s30 .brk { color: #8a5a00; font-size: 13px; }
+.s30 .rerr, .s30 .bad { color: #b3261e; font-size: 13px; }
+.s30 .actions2 { display: flex; gap: 10px; margin-top: 10px; align-items: center; }
+.s30 .toperr { color: #b3261e; margin: 4px 0; }
+#psearch { border: 1px solid #b8c3cf; border-radius: 6px; padding: 14px; width: 520px; max-width: 96vw; }
+#psearch ul { list-style: none; margin: 8px 0 0; padding: 0; max-height: 320px; overflow: auto; }
+#psearch li button { display: block; width: 100%; text-align: left; border: 0; border-bottom: 1px solid #e6ebf1; border-radius: 0; background: #fff; padding: 6px 8px; }
+#psearch li button:hover { background: #eef3fb; }
+</style>
+<div class="s30">
+<h1>S30 出庫処理</h1>
+<p class="note">1 伝票 = 1 つの倉庫から 1 つの工場への出庫です。部品コードを入れると、その倉庫の在庫が出ます。個在庫で足りないときは、足りない分だけケースを自動で開封します。</p>
+
+<form id="issueform" autocomplete="off" data-lookup="/issues/lookup" data-parts="/issues/parts">
+  <div class="head">
+    <div class="f"><label for="idate">出庫日</label>
+      <input id="idate" type="date" name="idate" value="2026-12-18" max="2026-12-18" required="" tabindex="-1">
+      <span class="bad"></span></div>
+    <div class="f"><label for="wh">出庫元倉庫</label>
+      <select id="wh" name="wh" tabindex="-1">
+        <option value="WH01" selected="">WH01 第一倉庫</option><option value="WH02">WH02 第二倉庫</option><option value="WH03">WH03 第三倉庫</option>
+      </select>
+      <span class="bad"></span></div>
+    <div class="f"><label for="dest">出庫先(工場)</label>
+      <select id="dest" name="dest" tabindex="-1">
+        <option value="">選んでください</option>
+        <option value="FAC01">FAC01 北工場</option><option value="FAC02">FAC02 南工場</option><option value="FAC03">FAC03 東工場</option><option value="FAC04">FAC04 西工場</option><option value="FAC05">FAC05 中央工場</option>
+      </select>
+      <span class="bad"></span></div>
+  </div>
+  <table class="grid" id="lines">
+    <thead><tr><th>#</th><th>部品コード</th><th>部品名</th><th class="num">ケース在庫</th><th class="num">入数</th><th class="num">個在庫</th>
+      <th class="num">総在庫個数</th><th class="num">出庫数(個)</th><th>ケース崩し</th><th></th><th></th></tr></thead>
+    <tbody>
+    
+      <tr class="irow">
+        <td class="n">1</td>
+        <td><input name="part" class="part" value="" maxlength="20" tabindex="-1"> <button type="button" class="find" tabindex="-1">検索</button></td>
+        <td class="nm"></td><td class="num cs"></td><td class="num qp"></td><td class="num ps"></td><td class="num tt"></td>
+        <td class="num"><input name="qty" class="qty" value="" inputmode="numeric" tabindex="-1"></td>
+        <td class="brk"></td>
+        <td class="rerr"></td>
+        <td><button type="button" class="del" title="この行を消す" tabindex="-1">×</button></td>
+      </tr>
+    
+      <tr class="irow">
+        <td class="n">2</td>
+        <td><input name="part" class="part" value="" maxlength="20" tabindex="-1"> <button type="button" class="find" tabindex="-1">検索</button></td>
+        <td class="nm"></td><td class="num cs"></td><td class="num qp"></td><td class="num ps"></td><td class="num tt"></td>
+        <td class="num"><input name="qty" class="qty" value="" inputmode="numeric" tabindex="-1"></td>
+        <td class="brk"></td>
+        <td class="rerr"></td>
+        <td><button type="button" class="del" title="この行を消す" tabindex="-1">×</button></td>
+      </tr>
+    
+      <tr class="irow">
+        <td class="n">3</td>
+        <td><input name="part" class="part" value="" maxlength="20" tabindex="-1"> <button type="button" class="find" tabindex="-1">検索</button></td>
+        <td class="nm"></td><td class="num cs"></td><td class="num qp"></td><td class="num ps"></td><td class="num tt"></td>
+        <td class="num"><input name="qty" class="qty" value="" inputmode="numeric" tabindex="-1"></td>
+        <td class="brk"></td>
+        <td class="rerr"></td>
+        <td><button type="button" class="del" title="この行を消す" tabindex="-1">×</button></td>
+      </tr>
+    
+      <tr class="irow">
+        <td class="n">4</td>
+        <td><input name="part" class="part" value="" maxlength="20" tabindex="-1"> <button type="button" class="find" tabindex="-1">検索</button></td>
+        <td class="nm"></td><td class="num cs"></td><td class="num qp"></td><td class="num ps"></td><td class="num tt"></td>
+        <td class="num"><input name="qty" class="qty" value="" inputmode="numeric" tabindex="-1"></td>
+        <td class="brk"></td>
+        <td class="rerr"></td>
+        <td><button type="button" class="del" title="この行を消す" tabindex="-1">×</button></td>
+      </tr>
+    
+      <tr class="irow">
+        <td class="n">5</td>
+        <td><input name="part" class="part" value="" maxlength="20" tabindex="-1"> <button type="button" class="find" tabindex="-1">検索</button></td>
+        <td class="nm"></td><td class="num cs"></td><td class="num qp"></td><td class="num ps"></td><td class="num tt"></td>
+        <td class="num"><input name="qty" class="qty" value="" inputmode="numeric" tabindex="-1"></td>
+        <td class="brk"></td>
+        <td class="rerr"></td>
+        <td><button type="button" class="del" title="この行を消す" tabindex="-1">×</button></td>
+      </tr>
+    
+    </tbody>
+  </table>
+  <div class="actions2">
+    <button type="button" id="addrow" tabindex="-1">行を追加</button>
+    <button type="button" class="primary" tabindex="-1">確認画面へ</button>
+  </div>
+</form>
+<dialog id="psearch">
+  <div style="display:flex; gap:8px;"><input id="pq" placeholder="部品コードか部品名" style="flex:1; height:32px; margin:0;" tabindex="-1"> <button type="button" id="pclose" tabindex="-1">閉じる</button></div>
+  <ul id="plist"></ul>
+</dialog>
+</div>
+
+</main>
+
+
+
+
+<script src="mihon.js"></script></body></html>

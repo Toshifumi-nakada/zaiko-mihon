@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>出庫集計の明細 - 電気部品 在庫管理(テスト)</title>
+  <link rel="stylesheet" href="style.css">
+<style>input,select,textarea,button:not(.close),label{pointer-events:none}.mihon{background:#fff3cd;border-bottom:1px solid #e0a800;padding:6px 16px;font-size:14px;text-align:center}.mihon a{margin-right:16px;font-weight:700}</style></head>
+<body><div class="mihon"><a href="#" data-mihon-back="">← 前の画面に戻る</a>これは見るだけの見本です。画面の移動だけできます。データはすべて架空のサンプルです。</div>
+<header class="top">
+  <a class="brand" href="menu.html">電気部品 在庫管理 <span class="badge">テスト</span></a>
+  
+  <nav><a href="menu.html">メニュー</a><div class="dd"><span class="ddlabel" tabindex="0">発注</span><div class="ddmenu"><a href="order-candidates.html">S10 発注(S11 発注予定一覧)</a><a href="orders.html">S12 発注照会・発注確定</a><a href="cancellations.html">S13 打ち切り申請・承認</a></div></div><div class="dd"><span class="ddlabel" tabindex="0">入出庫</span><div class="ddmenu"><a href="receipts.html">S20 入庫予定一覧・入庫登録</a><a href="receipt-history.html">S21 入庫照会(S22 返品登録)</a><a href="issues.html">S30 出庫処理</a><a href="transfers.html">S31 移動処理</a><a href="disposals.html">S32 廃棄処理</a><a href="stock-history.html">S33 出庫・移動・廃棄照会</a></div></div><div class="dd"><span class="ddlabel" tabindex="0">帳票</span><div class="ddmenu"><a href="stock.html">S40 在庫照会(S41 入出庫履歴)</a><a href="receipt-summary.html">S42 入庫集計</a><a href="issue-summary.html">S43 出庫集計</a></div></div><div class="dd"><span class="ddlabel" tabindex="0">マスター</span><div class="ddmenu"><a href="parts.html">S50 部品マスター</a><a href="supplier-parts.html">S51 仕入部品マスター</a><a href="suppliers.html">S52 仕入先マスター</a><a href="exchange-rates.html">S53 為替マスター</a><a href="places-warehouses.html">S54 倉庫・出庫先(工場)マスター</a><a href="employees.html">S55 社員マスター</a><a href="categories-packages.html">S56 区分マスター</a></div></div><div class="dd"><span class="ddlabel" tabindex="0">その他</span><div class="ddmenu"><a href="import.html">S57 CSV一括取込</a><a href="mails.html">S58 メール送信ログ</a></div></div></nav>
+  <form class="logout"><span>佐藤 健一</span><button type="button" tabindex="-1">ログアウト</button></form>
+  
+</header>
+<main>
+  
+  
+<h1>S43 明細　<span style="font-weight: 400;">出庫先:FAC05 中央工場</span></h1>
+<p class="muted" style="margin: 0 0 8px;">期間 2026-12-01 〜 2026-12-18</p>
+
+<style>.s43d tfoot td { background: #eef2f7; font-weight: 600; border-top: 2px solid #c3cfdd; }</style>
+<div class="linesbox s43d" style="max-height: 340px; overflow: auto;">
+<table class="grid">
+  <thead><tr><th>日付</th><th>伝票番号</th><th>倉庫</th><th>部品</th><th class="num">出庫個数</th><th class="num">単価(1個・円)</th><th class="num">金額(円)</th></tr></thead>
+  <tbody>
+  
+    <tr>
+      <td style="white-space: nowrap;">2026/12/01</td>
+      <td style="white-space: nowrap;"><a title="見本では開けません">IS26120001</a></td>
+      <td style="white-space: nowrap;">第二倉庫</td>
+      <td style="white-space: nowrap;">P0011 ダイオード 1N4148</td>
+      <td class="num">106</td><td class="num">204.2701</td><td class="num">21,652.63</td>
+    </tr>
+  
+    <tr>
+      <td style="white-space: nowrap;">2026/12/01</td>
+      <td style="white-space: nowrap;"><a title="見本では開けません">IS26120001</a></td>
+      <td style="white-space: nowrap;">第二倉庫</td>
+      <td style="white-space: nowrap;">P0021 IC NE555</td>
+      <td class="num">6,801</td><td class="num">2.8517</td><td class="num">19,394.41</td>
+    </tr>
+  
+    <tr>
+      <td style="white-space: nowrap;">2026/12/01</td>
+      <td style="white-space: nowrap;"><a title="見本では開けません">IS26120001</a></td>
+      <td style="white-space: nowrap;">第二倉庫</td>
+      <td style="white-space: nowrap;">P0044 スイッチ ディップ 4P</td>
+      <td class="num">4,717</td><td class="num">3.5185</td><td class="num">16,596.76</td>
+    </tr>
+  
+    <tr>
+      <td style="white-space: nowrap;">2026/12/08</td>
+      <td style="white-space: nowrap;"><a title="見本では開けません">IS26120004</a></td>
+      <td style="white-space: nowrap;">第二倉庫</td>
+      <td style="white-space: nowrap;">P0018 トランジスタ 2N3904</td>
+      <td class="num">649</td><td class="num">30.5315</td><td class="num">19,814.94</td>
+    </tr>
+  
+    <tr>
+      <td style="white-space: nowrap;">2026/12/08</td>
+      <td style="white-space: nowrap;"><a title="見本では開けません">IS26120004</a></td>
+      <td style="white-space: nowrap;">第二倉庫</td>
+      <td style="white-space: nowrap;">P0021 IC NE555</td>
+      <td class="num">2,416</td><td class="num">2.8517</td><td class="num">6,889.71</td>
+    </tr>
+  
+    <tr>
+      <td style="white-space: nowrap;">2026/12/08</td>
+      <td style="white-space: nowrap;"><a title="見本では開けません">IS26120004</a></td>
+      <td style="white-space: nowrap;">第二倉庫</td>
+      <td style="white-space: nowrap;">P0037 ヒューズ 1A</td>
+      <td class="num">110</td><td class="num">54.8892</td><td class="num">6,037.81</td>
+    </tr>
+  
+    <tr>
+      <td style="white-space: nowrap;">2026/12/08</td>
+      <td style="white-space: nowrap;"><a title="見本では開けません">IS26120004</a></td>
+      <td style="white-space: nowrap;">第二倉庫</td>
+      <td style="white-space: nowrap;">P0040 ヒューズ 5A</td>
+      <td class="num">1,077</td><td class="num">4.6418</td><td class="num">4,999.22</td>
+    </tr>
+  
+    <tr>
+      <td style="white-space: nowrap;">2026/12/17</td>
+      <td style="white-space: nowrap;"><a title="見本では開けません">IS26120006</a></td>
+      <td style="white-space: nowrap;">第一倉庫</td>
+      <td style="white-space: nowrap;">P0047 リレー DC12V 1c</td>
+      <td class="num">123</td><td class="num">12.4479</td><td class="num">1,531.09</td>
+    </tr>
+  
+    <tr>
+      <td style="white-space: nowrap;">2026/12/17</td>
+      <td style="white-space: nowrap;"><a title="見本では開けません">IS26120007</a></td>
+      <td style="white-space: nowrap;">第一倉庫</td>
+      <td style="white-space: nowrap;">P0005 抵抗器 47kΩ 1/8W</td>
+      <td class="num">222</td><td class="num">2.7987</td><td class="num">621.31</td>
+    </tr>
+  
+  </tbody>
+  <tfoot><tr class="total"><td colspan="4">合計</td><td class="num">16,221</td><td></td><td class="num">97,537.88</td></tr></tfoot>
+</table>
+</div>
+
+<div class="actions">
+  <a class="btn" title="見本では開けません">CSV 出力</a>
+  <a class="btn" href="issue-summary.html" data-popup-close="">閉じる</a>
+</div>
+
+</main>
+
+
+
+
+<script src="mihon.js"></script></body></html>

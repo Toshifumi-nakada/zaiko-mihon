@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>荷姿区分修正 - 電気部品 在庫管理(テスト)</title>
+  <link rel="stylesheet" href="style.css">
+<style>input,select,textarea,button:not(.close),label{pointer-events:none}.mihon{background:#fff3cd;border-bottom:1px solid #e0a800;padding:6px 16px;font-size:14px;text-align:center}.mihon a{margin-right:16px;font-weight:700}</style></head>
+<body><div class="mihon"><a href="#" data-mihon-back="">← 前の画面に戻る</a>これは見るだけの見本です。画面の移動だけできます。データはすべて架空のサンプルです。</div>
+<header class="top">
+  <a class="brand" href="menu.html">電気部品 在庫管理 <span class="badge">テスト</span></a>
+  
+  <nav><a href="menu.html">メニュー</a><div class="dd"><span class="ddlabel" tabindex="0">発注</span><div class="ddmenu"><a href="order-candidates.html">S10 発注(S11 発注予定一覧)</a><a href="orders.html">S12 発注照会・発注確定</a><a href="cancellations.html">S13 打ち切り申請・承認</a></div></div><div class="dd"><span class="ddlabel" tabindex="0">入出庫</span><div class="ddmenu"><a href="receipts.html">S20 入庫予定一覧・入庫登録</a><a href="receipt-history.html">S21 入庫照会(S22 返品登録)</a><a href="issues.html">S30 出庫処理</a><a href="transfers.html">S31 移動処理</a><a href="disposals.html">S32 廃棄処理</a><a href="stock-history.html">S33 出庫・移動・廃棄照会</a></div></div><div class="dd"><span class="ddlabel" tabindex="0">帳票</span><div class="ddmenu"><a href="stock.html">S40 在庫照会(S41 入出庫履歴)</a><a href="receipt-summary.html">S42 入庫集計</a><a href="issue-summary.html">S43 出庫集計</a></div></div><div class="dd"><span class="ddlabel" tabindex="0">マスター</span><div class="ddmenu"><a href="parts.html">S50 部品マスター</a><a href="supplier-parts.html">S51 仕入部品マスター</a><a href="suppliers.html">S52 仕入先マスター</a><a href="exchange-rates.html">S53 為替マスター</a><a href="places-warehouses.html">S54 倉庫・出庫先(工場)マスター</a><a href="employees.html">S55 社員マスター</a><a href="categories-packages.html">S56 区分マスター</a></div></div><div class="dd"><span class="ddlabel" tabindex="0">その他</span><div class="ddmenu"><a href="import.html">S57 CSV一括取込</a><a href="mails.html">S58 メール送信ログ</a></div></div></nav>
+  <form class="logout"><span>佐藤 健一</span><button type="button" tabindex="-1">ログアウト</button></form>
+  
+</header>
+<main>
+  
+  
+<h1>S56 荷姿区分修正</h1>
+<form class="card formgrid" autocomplete="off" data-popup-key="code" data-popup-sel="PCS">
+  <div class="frow">
+    <label for="f_code">コード</label>
+    <div class="field">
+      
+        <input id="f_code" value="PCS" readonly="" style="width:14ch" tabindex="-1">
+      
+      <span class="tip">半角英大文字・数字、10文字まで。登録後は変更できません</span>
+      <div class="field-msg error"></div>
+    </div>
+  </div>
+  <div class="frow">
+    <label for="f_name">名称</label>
+    <div class="field">
+      <input id="f_name" name="name" value="個" maxlength="30" required="" style="width:20em" tabindex="-1">
+      <span class="tip">30文字まで(必須)。例:ケース、リール、箱</span>
+      <div class="field-msg error"></div>
+    </div>
+  </div>
+  <div class="frow">
+    <label for="f_sort">表示順</label>
+    <div class="field">
+      <input id="f_sort" name="sort_order" value="4" data-int="" maxlength="5" required="" style="width:8ch" tabindex="-1">
+      <span class="tip">0〜9999。小さい数ほど、選択欄の上に出ます</span>
+      <div class="field-msg error"></div>
+    </div>
+  </div>
+  <div class="frow">
+    <span class="lbl"></span>
+    <div class="actions">
+      <button class="primary" type="button" tabindex="-1">更新する</button>
+      <a class="btn" data-popup-close="" href="categories-packages.html">一覧へ戻る</a>
+      
+        <span class="tip" style="margin-left: 24px;">部品 2 件で使われているため、削除できません</span>
+      
+    </div>
+  </div>
+</form>
+
+
+</main>
+
+
+
+
+<script src="mihon.js"></script></body></html>

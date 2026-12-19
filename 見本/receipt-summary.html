@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>入庫集計 - 電気部品 在庫管理(テスト)</title>
+  <link rel="stylesheet" href="style.css">
+<style>input,select,textarea,button:not(.close),label{pointer-events:none}.mihon{background:#fff3cd;border-bottom:1px solid #e0a800;padding:6px 16px;font-size:14px;text-align:center}.mihon a{margin-right:16px;font-weight:700}</style></head>
+<body><div class="mihon">これは見るだけの見本です。画面の移動だけできます。データはすべて架空のサンプルです。</div>
+<header class="top">
+  <a class="brand" href="menu.html">電気部品 在庫管理 <span class="badge">テスト</span></a>
+  
+  <nav><a href="menu.html">メニュー</a><div class="dd"><span class="ddlabel" tabindex="0">発注</span><div class="ddmenu"><a href="order-candidates.html">S10 発注(S11 発注予定一覧)</a><a href="orders.html">S12 発注照会・発注確定</a><a href="cancellations.html">S13 打ち切り申請・承認</a></div></div><div class="dd"><span class="ddlabel" tabindex="0">入出庫</span><div class="ddmenu"><a href="receipts.html">S20 入庫予定一覧・入庫登録</a><a href="receipt-history.html">S21 入庫照会(S22 返品登録)</a><a href="issues.html">S30 出庫処理</a><a href="transfers.html">S31 移動処理</a><a href="disposals.html">S32 廃棄処理</a><a href="stock-history.html">S33 出庫・移動・廃棄照会</a></div></div><div class="dd"><span class="ddlabel" tabindex="0">帳票</span><div class="ddmenu"><a href="stock.html">S40 在庫照会(S41 入出庫履歴)</a><a href="receipt-summary.html">S42 入庫集計</a><a href="issue-summary.html">S43 出庫集計</a></div></div><div class="dd"><span class="ddlabel" tabindex="0">マスター</span><div class="ddmenu"><a href="parts.html">S50 部品マスター</a><a href="supplier-parts.html">S51 仕入部品マスター</a><a href="suppliers.html">S52 仕入先マスター</a><a href="exchange-rates.html">S53 為替マスター</a><a href="places-warehouses.html">S54 倉庫・出庫先(工場)マスター</a><a href="employees.html">S55 社員マスター</a><a href="categories-packages.html">S56 区分マスター</a></div></div><div class="dd"><span class="ddlabel" tabindex="0">その他</span><div class="ddmenu"><a href="import.html">S57 CSV一括取込</a><a href="mails.html">S58 メール送信ログ</a></div></div></nav>
+  <form class="logout"><span>佐藤 健一</span><button type="button" tabindex="-1">ログアウト</button></form>
+  
+</header>
+<main>
+  
+  
+<style>
+.s42 .toolbar { row-gap: 4px; margin-bottom: 2px; }
+.s42 .toolbar input:not([type=hidden]), .s42 .toolbar select, .s42 .toolbar button { box-sizing: border-box; height: 36px; }
+.s42 .toolbar input.q { width: 12em; }
+.s42 .grid th, .s42 .grid td { padding-left: 6px; padding-right: 6px; }
+.s42 .grid tr.hl td { background: #fff1a8; }
+.s42 .grid tr.total td { background: #eef2f7; font-weight: 600; }
+.s42 .note { font-size: 12px; color: #5b6b7c; margin: 0 0 4px; }
+</style>
+<div class="s42">
+<h1 style="margin: 0 0 4px;">S42 入庫集計</h1>
+<p class="note">入庫日(返品は返品日)の期間で集計します。返品の金額は、元の入庫の円単価で計算した値です。行の名前を押すと、入庫と返品の明細が開きます。</p>
+<div class="toolbar">
+  <form class="inline">
+    <label style="display: inline-flex; align-items: center; gap: 4px; margin: 0; font-weight: 400; white-space: nowrap;">期間
+      <input type="date" name="dfrom" value="2026-12-01" aria-label="期間(から)" tabindex="-1">〜<input type="date" name="dto" value="2026-12-18" aria-label="期間(まで)" tabindex="-1"></label>
+    <select name="sup" tabindex="-1">
+      <option value="">仕入先:すべて</option>
+      <option value="SUP001">SUP001 見本仕入先01 株式会社</option><option value="SUP002">SUP002 見本仕入先02 株式会社</option><option value="SUP003">SUP003 Sample Supplier 03</option><option value="SUP004">SUP004 見本仕入先04 株式会社</option><option value="SUP005">SUP005 見本仕入先05 株式会社</option><option value="SUP006">SUP006 Sample Supplier 06</option><option value="SUP007">SUP007 見本仕入先07 株式会社</option><option value="SUP008">SUP008 見本仕入先08 株式会社</option><option value="SUP009">SUP009 Sample Supplier 09</option><option value="SUP010">SUP010 見本仕入先10 株式会社</option><option value="SUP011">SUP011 見本仕入先11 株式会社</option><option value="SUP012">SUP012 Sample Supplier 12</option><option value="SUP013">SUP013 見本仕入先13 株式会社</option><option value="SUP014">SUP014 見本仕入先14 株式会社</option><option value="SUP015">SUP015 Sample Supplier 15</option><option value="SUP016">SUP016 見本仕入先16 株式会社</option><option value="SUP017">SUP017 見本仕入先17 株式会社</option><option value="SUP018">SUP018 Sample Supplier 18</option><option value="SUP019">SUP019 見本仕入先19 株式会社</option><option value="SUP020">SUP020 見本仕入先20 株式会社</option><option value="SUP021">SUP021 Sample Supplier 21</option><option value="SUP022">SUP022 見本仕入先22 株式会社</option><option value="SUP023">SUP023 見本仕入先23 株式会社</option><option value="SUP024">SUP024 Sample Supplier 24</option><option value="SUP025">SUP025 見本仕入先25 株式会社</option><option value="SUP026">SUP026 見本仕入先26 株式会社</option><option value="SUP027">SUP027 Sample Supplier 27</option><option value="SUP028">SUP028 見本仕入先28 株式会社</option><option value="SUP029">SUP029 見本仕入先29 株式会社</option><option value="SUP030">SUP030 Sample Supplier 30</option>
+    </select>
+    <input name="q" value="" placeholder="部品コード・名前" class="q" autocomplete="off" tabindex="-1">
+    <select name="wh" tabindex="-1">
+      <option value="">倉庫:すべて</option>
+      <option value="WH01">第一倉庫</option><option value="WH02">第二倉庫</option><option value="WH03">第三倉庫</option>
+    </select>
+    <select name="by" title="集計の切り口" tabindex="-1">
+      <option value="sup" selected="">仕入先別</option><option value="part">部品別</option><option value="wh">倉庫別</option><option value="month">月別</option>
+    </select>
+    
+    
+    <button type="button" style="white-space: nowrap;" tabindex="-1">集計</button>
+  </form>
+  <form class="inline csv" id="csvform">
+    
+    
+    <select name="scope" title="CSVに出す範囲" tabindex="-1">
+      <option value="all">CSV:全頁</option>
+      <option value="page">CSV:この頁(第1頁)</option>
+      <option value="range">CSV:頁を指定</option>
+    </select>
+    <span class="rng"><input type="number" name="from_page" value="1" min="1" max="1" class="pg" tabindex="-1"> 〜
+      <input type="number" name="to_page" value="1" min="1" max="1" class="pg" tabindex="-1"> 頁</span>
+    <button type="button" style="white-space: nowrap;" tabindex="-1">出力</button>
+  </form>
+</div>
+
+
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; column-gap: 24px; margin: 4px 0 0;">
+  <p class="muted" style="margin: 0;">全 4 件(20 件ずつ表示)　現在の頁 <b>1</b> / 1</p>
+  <div class="pager" style="margin-top: 0;">
+  
+  <span>1 / 1 頁</span>
+  
+</div>
+</div>
+<div class="gridwrap">
+<table class="grid">
+  <thead><tr>
+    
+    <th><a class="sort" title="見本では開けません">仕入先別 ▲</a></th>
+    <th class="num"><a class="sort" title="見本では開けません">入庫ケース数</a></th><th class="num"><a class="sort" title="見本では開けません">返品ケース数</a></th>
+    <th class="num"><a class="sort" title="見本では開けません">入庫金額(円)</a></th><th class="num"><a class="sort" title="見本では開けません">返品金額(円)</a></th><th class="num"><a class="sort" title="見本では開けません">差引金額(円)</a></th></tr></thead>
+  <tbody>
+  
+    <tr class="">
+      <td><a href="d-receipt-summary-046.html" data-popup-mark="">SUP006 Sample Supplier 06</a></td>
+      <td class="num">11</td><td class="num">6</td>
+      <td class="num">54,728.48</td><td class="num">33,374.28</td><td class="num">21,354.20</td>
+    </tr>
+  
+    <tr class="">
+      <td><a href="d-receipt-summary-047.html" data-popup-mark="">SUP007 見本仕入先07 株式会社</a></td>
+      <td class="num">0</td><td class="num">4</td>
+      <td class="num">0.00</td><td class="num">90,952.00</td><td class="num">-90,952.00</td>
+    </tr>
+  
+    <tr class="">
+      <td><a href="d-receipt-summary-048.html" data-popup-mark="">SUP016 見本仕入先16 株式会社</a></td>
+      <td class="num">0</td><td class="num">1</td>
+      <td class="num">0.00</td><td class="num">25,826.30</td><td class="num">-25,826.30</td>
+    </tr>
+  
+    <tr class="">
+      <td><a href="d-receipt-summary-049.html" data-popup-mark="">SUP030 Sample Supplier 30</a></td>
+      <td class="num">8</td><td class="num">4</td>
+      <td class="num">56,564.40</td><td class="num">37,333.96</td><td class="num">19,230.44</td>
+    </tr>
+  
+  
+    <tr class="total"><td>合計(全 4 件)</td>
+      <td class="num">19</td><td class="num">15</td>
+      <td class="num">111,292.88</td><td class="num">187,486.54</td><td class="num">-76,193.66</td></tr>
+  
+  </tbody>
+</table>
+</div>
+<div class="pager">
+  
+  <span>1 / 1 頁</span>
+  
+</div>
+
+
+</div>
+
+</main>
+
+
+
+
+<script src="mihon.js"></script></body></html>

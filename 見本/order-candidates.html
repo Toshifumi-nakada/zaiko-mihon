@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>発注画面 - 電気部品 在庫管理(テスト)</title>
+  <link rel="stylesheet" href="style.css">
+<style>input,select,textarea,button:not(.close),label{pointer-events:none}.mihon{background:#fff3cd;border-bottom:1px solid #e0a800;padding:6px 16px;font-size:14px;text-align:center}.mihon a{margin-right:16px;font-weight:700}</style></head>
+<body><div class="mihon">これは見るだけの見本です。画面の移動だけできます。データはすべて架空のサンプルです。</div>
+<header class="top">
+  <a class="brand" href="menu.html">電気部品 在庫管理 <span class="badge">テスト</span></a>
+  
+  <nav><a href="menu.html">メニュー</a><div class="dd"><span class="ddlabel" tabindex="0">発注</span><div class="ddmenu"><a href="order-candidates.html">S10 発注(S11 発注予定一覧)</a><a href="orders.html">S12 発注照会・発注確定</a><a href="cancellations.html">S13 打ち切り申請・承認</a></div></div><div class="dd"><span class="ddlabel" tabindex="0">入出庫</span><div class="ddmenu"><a href="receipts.html">S20 入庫予定一覧・入庫登録</a><a href="receipt-history.html">S21 入庫照会(S22 返品登録)</a><a href="issues.html">S30 出庫処理</a><a href="transfers.html">S31 移動処理</a><a href="disposals.html">S32 廃棄処理</a><a href="stock-history.html">S33 出庫・移動・廃棄照会</a></div></div><div class="dd"><span class="ddlabel" tabindex="0">帳票</span><div class="ddmenu"><a href="stock.html">S40 在庫照会(S41 入出庫履歴)</a><a href="receipt-summary.html">S42 入庫集計</a><a href="issue-summary.html">S43 出庫集計</a></div></div><div class="dd"><span class="ddlabel" tabindex="0">マスター</span><div class="ddmenu"><a href="parts.html">S50 部品マスター</a><a href="supplier-parts.html">S51 仕入部品マスター</a><a href="suppliers.html">S52 仕入先マスター</a><a href="exchange-rates.html">S53 為替マスター</a><a href="places-warehouses.html">S54 倉庫・出庫先(工場)マスター</a><a href="employees.html">S55 社員マスター</a><a href="categories-packages.html">S56 区分マスター</a></div></div><div class="dd"><span class="ddlabel" tabindex="0">その他</span><div class="ddmenu"><a href="import.html">S57 CSV一括取込</a><a href="mails.html">S58 メール送信ログ</a></div></div></nav>
+  <form class="logout"><span>佐藤 健一</span><button type="button" tabindex="-1">ログアウト</button></form>
+  
+</header>
+<main>
+  
+  
+<h1 style="margin-bottom: 8px;">S10 発注画面</h1>
+<p class="muted" style="margin: 0 0 8px; font-size: 13px;">不足＝総在庫（在庫＋発注残）が最低在庫数を下回る部品です。2026/12/18 時点。
+  単価は希望納期の日に使うものです。ドル建ては本日の為替 152.25 円で換算。</p>
+
+
+
+<div class="toolbar">
+  <form class="inline" id="searchform">
+    <label class="radio"><input type="radio" name="mode" value="short" tabindex="-1">不足</label>
+    <label class="radio"><input type="radio" name="mode" value="all" checked="" tabindex="-1">全数</label>
+    <input name="code" value="" data-code="" placeholder="部品コード(前方一致)" style="width: 11em" tabindex="-1">
+    <input name="name" value="" placeholder="部品名(前方一致)" class="qbox" style="width: 180px" tabindex="-1">
+    
+    
+    <button type="button" tabindex="-1">検索</button>
+  </form>
+  <form class="inline csv" id="csvform">
+    
+    
+    
+    
+    
+    
+    <select name="scope" title="CSVに出す範囲" tabindex="-1">
+      <option value="all">CSV:全頁</option>
+      <option value="page">CSV:この頁(第1頁)</option>
+      <option value="range">CSV:頁を指定</option>
+    </select>
+    <span class="rng"><input type="number" name="from_page" value="1" min="1" max="3" class="pg" tabindex="-1"> 〜
+      <input type="number" name="to_page" value="3" min="1" max="3" class="pg" tabindex="-1"> 頁</span>
+    <button type="button" tabindex="-1">出力</button>
+  </form>
+  <span style="display: inline-flex; align-items: center; gap: 10px; margin-left: 12px;">
+    <a class="btn primary" id="planlist" title="見本では開けません">発注予定一覧</a>
+    <span class="muted" id="plancount">予定 0 件</span>
+  </span>
+</div>
+
+
+
+<div id="candform" data-rate="152.25" data-open="">
+  <div style="display: flex; flex-wrap: wrap; align-items: center; column-gap: 24px; margin: 12px 0 2px;">
+    <p class="muted" style="margin: 0;">全 50 件(20 件ずつ表示)</p>
+    <div class="pager" style="margin-top: 0;">
+  
+  <span>1 / 3 頁</span>
+  <a title="見本では開けません">次へ</a><a title="見本では開けません">最後</a>
+</div>
+  </div>
+  <div class="gridwrap">
+  <table class="grid">
+    <thead><tr>
+      
+      <th><a class="sort" title="見本では開けません">部品コード ▲</a></th>
+      
+      <th><a class="sort" title="見本では開けません">部品名</a></th>
+      
+      <th class="num">入数</th><th class="num">総在庫(個)</th><th class="num">発注残(個)</th><th class="num">在庫(個)</th><th class="num">最低在庫(個)</th>
+      <th class="num"><a class="sort" title="見本では開けません">不足(個)</a></th>
+      <th class="num">必要ケース</th></tr></thead>
+    <tbody>
+    
+    
+    
+      <tr class="head" data-part="P0001">
+        <td><a class="partlink" href="#" data-mihon-open="P0001">P0001</a></td><td>抵抗器 1kΩ 1/10W</td>
+        <td class="num">1,000</td>
+        <td class="num">12,264</td>
+        <td class="num">6,000</td>
+        <td class="num">6,264</td>
+        <td class="num">2,000</td>
+        <td class="num">0</td>
+        <td class="num">0</td>
+      </tr>
+    
+      <tr class="head" data-part="P0002">
+        <td><a class="partlink" href="#" data-mihon-open="P0002">P0002</a></td><td>抵抗器 10kΩ 1/10W</td>
+        <td class="num">123</td>
+        <td class="num">2,706</td>
+        <td class="num">2,706</td>
+        <td class="num">0</td>
+        <td class="num">1,000</td>
+        <td class="num">0</td>
+        <td class="num">0</td>
+      </tr>
+    
+      <tr class="head" data-part="P0003">
+        <td><a class="partlink" href="#" data-mihon-open="P0003">P0003</a></td><td>抵抗器 100Ω 1/8W</td>
+        <td class="num">500</td>
+        <td class="num">4,000</td>
+        <td class="num">1,500</td>
+        <td class="num">2,500</td>
+        <td class="num">556</td>
+        <td class="num">0</td>
+        <td class="num">0</td>
+      </tr>
+    
+      <tr class="head" data-part="P0004">
+        <td><a class="partlink" href="#" data-mihon-open="P0004">P0004</a></td><td>抵抗器 4.7kΩ 1/10W</td>
+        <td class="num">2,500</td>
+        <td class="num">7,500</td>
+        <td class="num">7,500</td>
+        <td class="num">0</td>
+        <td class="num">7,500</td>
+        <td class="num">0</td>
+        <td class="num">0</td>
+      </tr>
+    
+      <tr class="head" data-part="P0005">
+        <td><a class="partlink" href="#" data-mihon-open="P0005">P0005</a></td><td>抵抗器 47kΩ 1/8W</td>
+        <td class="num">5,000</td>
+        <td class="num">100,778</td>
+        <td class="num">35,000</td>
+        <td class="num">65,778</td>
+        <td class="num">15,000</td>
+        <td class="num">0</td>
+        <td class="num">0</td>
+      </tr>
+    
+      <tr class="head" data-part="P0006">
+        <td><a class="partlink" href="#" data-mihon-open="P0006">P0006</a></td><td>コンデンサ 0.1uF 50V</td>
+        <td class="num">100</td>
+        <td class="num">700</td>
+        <td class="num">700</td>
+        <td class="num">0</td>
+        <td class="num">100</td>
+        <td class="num">0</td>
+        <td class="num">0</td>
+      </tr>
+    
+      <tr class="head" data-part="P0007">
+        <td><a class="partlink" href="#" data-mihon-open="P0007">P0007</a></td><td>コンデンサ 10uF 16V</td>
+        <td class="num">500</td>
+        <td class="num">4,500</td>
+        <td class="num">4,500</td>
+        <td class="num">0</td>
+        <td class="num">1,000</td>
+        <td class="num">0</td>
+        <td class="num">0</td>
+      </tr>
+    
+      <tr class="head" data-part="P0008">
+        <td><a class="partlink" href="#" data-mihon-open="P0008">P0008</a></td><td>コンデンサ 100pF 50V</td>
+        <td class="num">2,500</td>
+        <td class="num">5,000</td>
+        <td class="num">5,000</td>
+        <td class="num">0</td>
+        <td class="num">2,500</td>
+        <td class="num">0</td>
+        <td class="num">0</td>
+      </tr>
+    
+      <tr class="head" data-part="P0009">
+        <td><a class="partlink" href="#" data-mihon-open="P0009">P0009</a></td><td>コンデンサ 1uF 25V</td>
+        <td class="num">2,500</td>
+        <td class="num">33,239</td>
+        <td class="num">17,500</td>
+        <td class="num">15,739</td>
+        <td class="num">5,000</td>
+        <td class="num">0</td>
+        <td class="num">0</td>
+      </tr>
+    
+      <tr class="head" data-part="P0010">
+        <td><a class="partlink" href="#" data-mihon-open="P0010">P0010</a></td><td>コンデンサ 220uF 35V</td>
+        <td class="num">1,000</td>
+        <td class="num">3,000</td>
+        <td class="num">3,000</td>
+        <td class="num">0</td>
+        <td class="num">3,000</td>
+        <td class="num">0</td>
+        <td class="num">0</td>
+      </tr>
+    
+      <tr class="head" data-part="P0011">
+        <td><a class="partlink" href="#" data-mihon-open="P0011">P0011</a></td><td>ダイオード 1N4148</td>
+        <td class="num">100</td>
+        <td class="num">1,445</td>
+        <td class="num">0</td>
+        <td class="num">1,445</td>
+        <td class="num">300</td>
+        <td class="num">0</td>
+        <td class="num">0</td>
+      </tr>
+    
+      <tr class="head" data-part="P0012">
+        <td><a class="partlink" href="#" data-mihon-open="P0012">P0012</a></td><td>ダイオード 1N4007</td>
+        <td class="num">2,500</td>
+        <td class="num">0</td>
+        <td class="num">0</td>
+        <td class="num">0</td>
+        <td class="num">7,500</td>
+        <td class="num low">7,500</td>
+        <td class="num">3</td>
+      </tr>
+    
+      <tr class="head" data-part="P0013">
+        <td><a class="partlink" href="#" data-mihon-open="P0013">P0013</a></td><td>ダイオード SS14</td>
+        <td class="num">2,500</td>
+        <td class="num">0</td>
+        <td class="num">0</td>
+        <td class="num">0</td>
+        <td class="num">5,000</td>
+        <td class="num low">5,000</td>
+        <td class="num">2</td>
+      </tr>
+    
+      <tr class="head" data-part="P0014">
+        <td><a class="partlink" href="#" data-mihon-open="P0014">P0014</a></td><td>ダイオード BAT54</td>
+        <td class="num">1,000</td>
+        <td class="num">1,000</td>
+        <td class="num">1,000</td>
+        <td class="num">0</td>
+        <td class="num">2,000</td>
+        <td class="num low">1,000</td>
+        <td class="num">1</td>
+      </tr>
+    
+      <tr class="head" data-part="P0015">
+        <td><a class="partlink" href="#" data-mihon-open="P0015">P0015</a></td><td>ダイオード 1SS355</td>
+        <td class="num">1,000</td>
+        <td class="num">0</td>
+        <td class="num">0</td>
+        <td class="num">0</td>
+        <td class="num">3,000</td>
+        <td class="num low">3,000</td>
+        <td class="num">3</td>
+      </tr>
+    
+      <tr class="head" data-part="P0016">
+        <td><a class="partlink" href="#" data-mihon-open="P0016">P0016</a></td><td>トランジスタ 2SC1815</td>
+        <td class="num">100</td>
+        <td class="num">500</td>
+        <td class="num">500</td>
+        <td class="num">0</td>
+        <td class="num">100</td>
+        <td class="num">0</td>
+        <td class="num">0</td>
+      </tr>
+    
+      <tr class="head" data-part="P0017">
+        <td><a class="partlink" href="#" data-mihon-open="P0017">P0017</a></td><td>トランジスタ 2SA1015</td>
+        <td class="num">5,000</td>
+        <td class="num">0</td>
+        <td class="num">0</td>
+        <td class="num">0</td>
+        <td class="num">15,000</td>
+        <td class="num low">15,000</td>
+        <td class="num">3</td>
+      </tr>
+    
+      <tr class="head" data-part="P0018">
+        <td><a class="partlink" href="#" data-mihon-open="P0018">P0018</a></td><td>トランジスタ 2N3904</td>
+        <td class="num">500</td>
+        <td class="num">3,351</td>
+        <td class="num">0</td>
+        <td class="num">3,351</td>
+        <td class="num">500</td>
+        <td class="num">0</td>
+        <td class="num">0</td>
+      </tr>
+    
+    </tbody>
+  </table>
+  </div>
+  <div class="pager">
+  
+  <span>1 / 3 頁</span>
+  <a title="見本では開けません">次へ</a><a title="見本では開けません">最後</a>
+
+    <span class="spacer"></span>
+    <span class="muted" style="font-size: 13px;">部品コードを押して「発注予定へ」で入れた部品(色の付いた行)が、発注予定一覧に出ます。</span>
+  </div>
+</div>
+
+
+
+
+
+<dialog class="card popup cand" data-part="P0001">
+  <button type="button" class="close" title="閉じる">×</button>
+  <h2>P0001 <span style="font-weight: 400;">抵抗器 1kΩ 1/10W</span></h2>
+  <table class="sub">
+    <thead><tr><th class="num">入数</th><th class="num">総在庫(個)</th><th class="num">発注残(個)</th><th class="num">在庫(個)</th>
+      <th class="num">最低在庫(個)</th><th class="num">不足(個)</th><th class="num">必要ケース</th></tr></thead>
+    <tbody><tr><td class="num">1,000</td><td class="num">12,264</td>
+      <td class="num">6,000</td><td class="num">6,264</td>
+      <td class="num">2,000</td><td class="num">0</td>
+      <td class="num">0</td></tr></tbody>
+  </table>
+  
+  <table class="sub">
+    <thead><tr><th>選択</th><th>仕入先</th><th>通貨</th><th class="num">ケース単価</th><th class="num">円換算</th>
+      <th class="num">リードタイム</th><th class="num">最低発注数</th></tr></thead>
+    <tbody>
+    
+      <tr class="choice">
+        <td><input type="radio" name="sup_P0001" value="1" data-qty="3" data-min="3" data-date="2026-12-23" data-currency="JPY" data-prices="[[&quot;2026-04-01&quot;, 28454.3], [&quot;2026-11-01&quot;, 30161.56]]" tabindex="-1"></td>
+        <td>SUP001 見本仕入先01 株式会社</td><td>JPY</td>
+        <td class="num price">¥30,161.56</td><td class="num yen">¥30,161.56</td>
+        <td class="num">5 日</td><td class="num">3</td>
+      </tr>
+    
+      <tr class="choice">
+        <td><input type="radio" name="sup_P0001" value="98" data-qty="1" data-min="1" data-date="2027-01-09" data-currency="JPY" data-prices="[[&quot;2026-11-11&quot;, 300.0]]" tabindex="-1"></td>
+        <td>SUP002 見本仕入先02 株式会社</td><td>JPY</td>
+        <td class="num price">¥300.00</td><td class="num yen">¥300.00</td>
+        <td class="num">22 日</td><td class="num">1</td>
+      </tr>
+    
+    </tbody>
+  </table>
+  <div class="field-msg error" data-field="sup"></div>
+  <div class="cellrow">
+    <span>発注数(ケース)</span>
+    <input data-int="" inputmode="numeric" class="num qty" style="width: 8ch" autocomplete="off" tabindex="-1">
+    <span class="field-msg error" data-field="qty"></span>
+  </div>
+  <div class="cellrow">
+    <span>希望納期</span>
+    <input type="date" class="date" style="width: 18ch" tabindex="-1">
+    <span class="field-msg error" data-field="date"></span>
+  </div>
+  <div class="actions">
+    <button type="button" class="unplan" hidden="" tabindex="-1">予定から外す</button>
+    <span class="spacer"></span>
+    <button type="button" class="primary plan" tabindex="-1">発注予定へ</button>
+  </div>
+  
+</dialog>
+
+<dialog class="card popup cand" data-part="P0002">
+  <button type="button" class="close" title="閉じる">×</button>
+  <h2>P0002 <span style="font-weight: 400;">抵抗器 10kΩ 1/10W</span></h2>
+  <table class="sub">
+    <thead><tr><th class="num">入数</th><th class="num">総在庫(個)</th><th class="num">発注残(個)</th><th class="num">在庫(個)</th>
+      <th class="num">最低在庫(個)</th><th class="num">不足(個)</th><th class="num">必要ケース</th></tr></thead>
+    <tbody><tr><td class="num">123</td><td class="num">2,706</td>
+      <td class="num">2,706</td><td class="num">0</td>
+      <td class="num">1,000</td><td class="num">0</td>
+      <td class="num">0</td></tr></tbody>
+  </table>
+  
+  <table class="sub">
+    <thead><tr><th>選択</th><th>仕入先</th><th>通貨</th><th class="num">ケース単価</th><th class="num">円換算</th>
+      <th class="num">リードタイム</th><th class="num">最低発注数</th></tr></thead>
+    <tbody>
+    
+      <tr class="choice">
+        <td><input type="radio" name="sup_P0002" value="2" data-qty="2" data-min="2" data-date="2027-01-01" data-currency="JPY" data-prices="[[&quot;2026-04-01&quot;, 12187.43]]" tabindex="-1"></td>
+        <td>SUP002 見本仕入先02 株式会社</td><td>JPY</td>
+        <td class="num price">¥12,187.43</td><td class="num yen">¥12,187.43</td>
+        <td class="num">14 日</td><td class="num">2</td>
+      </tr>
+    
+      <tr class="choice">
+        <td><input type="radio" name="sup_P0002" value="3" data-qty="3" data-min="3" data-date="2026-12-25" data-currency="JPY" data-prices="[[&quot;2026-04-01&quot;, 14040.36], [&quot;2026-11-01&quot;, 14882.78]]" tabindex="-1"></td>
+        <td>SUP023 見本仕入先23 株式会社</td><td>JPY</td>
+        <td class="num price">¥14,882.78</td><td class="num yen">¥14,882.78</td>
+        <td class="num">7 日</td><td class="num">3</td>
+      </tr>
+    
+    </tbody>
+  </table>
+  <div class="field-msg error" data-field="sup"></div>
+  <div class="cellrow">
+    <span>発注数(ケース)</span>
+    <input data-int="" inputmode="numeric" class="num qty" style="width: 8ch" autocomplete="off" tabindex="-1">
+    <span class="field-msg error" data-field="qty"></span>
+  </div>
+  <div class="cellrow">
+    <span>希望納期</span>
+    <input type="date" class="date" style="width: 18ch" tabindex="-1">
+    <span class="field-msg error" data-field="date"></span>
+  </div>
+  <div class="actions">
+    <button type="button" class="unplan" hidden="" tabindex="-1">予定から外す</button>
+    <span class="spacer"></span>
+    <button type="button" class="primary plan" tabindex="-1">発注予定へ</button>
+  </div>
+  
+</dialog>
+
+<dialog class="card popup cand" data-part="P0003">
+  <button type="button" class="close" title="閉じる">×</button>
+  <h2>P0003 <span style="font-weight: 400;">抵抗器 100Ω 1/8W</span></h2>
+  <table class="sub">
+    <thead><tr><th class="num">入数</th><th class="num">総在庫(個)</th><th class="num">発注残(個)</th><th class="num">在庫(個)</th>
+      <th class="num">最低在庫(個)</th><th class="num">不足(個)</th><th class="num">必要ケース</th></tr></thead>
+    <tbody><tr><td class="num">500</td><td class="num">4,000</td>
+      <td class="num">1,500</td><td class="num">2,500</td>
+      <td class="num">556</td><td class="num">0</td>
+      <td class="num">0</td></tr></tbody>
+  </table>
+  
+  <table class="sub">
+    <thead><tr><th>選択</th><th>仕入先</th><th>通貨</th><th class="num">ケース単価</th><th class="num">円換算</th>
+      <th class="num">リードタイム</th><th class="num">最低発注数</th></tr></thead>
+    <tbody>
+    
+      <tr class="choice">
+        <td><input type="radio" name="sup_P0003" value="4" data-qty="3" data-min="3" data-date="2027-01-17" data-currency="USD" data-prices="[[&quot;2026-04-01&quot;, 148.9887]]" tabindex="-1"></td>
+        <td>SUP003 Sample Supplier 03</td><td>USD</td>
+        <td class="num price">$148.9887</td><td class="num yen">¥22,683.53</td>
+        <td class="num">30 日</td><td class="num">3</td>
+      </tr>
+    
+      <tr class="choice">
+        <td><input type="radio" name="sup_P0003" value="6" data-qty="2" data-min="2" data-date="2027-01-17" data-currency="USD" data-prices="[[&quot;2026-04-01&quot;, 56.1547]]" tabindex="-1"></td>
+        <td>SUP009 Sample Supplier 09</td><td>USD</td>
+        <td class="num price">$56.1547</td><td class="num yen">¥8,549.55</td>
+        <td class="num">30 日</td><td class="num">2</td>
+      </tr>
+    
+      <tr class="choice">
+        <td><input type="radio" name="sup_P0003" value="5" data-qty="3" data-min="3" data-date="2026-12-21" data-currency="JPY" data-prices="[[&quot;2026-04-01&quot;, 12946.64]]" tabindex="-1"></td>
+        <td>SUP013 見本仕入先13 株式会社</td><td>JPY</td>
+        <td class="num price">¥12,946.64</td><td class="num yen">¥12,946.64</td>
+        <td class="num">3 日</td><td class="num">3</td>
+      </tr>
+    
+    </tbody>
+  </table>
+  <div class="field-msg error" data-field="sup"></div>
+  <div class="cellrow">
+    <span>発注数(ケース)</span>
+    <input data-int="" inputmode="numeric" class="num qty" style="width: 8ch" autocomplete="off" tabindex="-1">
+    <span class="field-msg error" data-field="qty"></span>
+  </div>
+  <div class="cellrow">
+    <span>希望納期</span>
+    <input type="date" class="date" style="width: 18ch" tabindex="-1">
+    <span class="field-msg error" data-field="date"></span>
+  </div>
+  <div class="actions">
+    <button type="button" class="unplan" hidden="" tabindex="-1">予定から外す</button>
+    <span class="spacer"></span>
+    <button type="button" class="primary plan" tabindex="-1">発注予定へ</button>
+  </div>
+  
+</dialog>
+
+<dialog class="card popup cand" data-part="P0004">
+  <button type="button" class="close" title="閉じる">×</button>
+  <h2>P0004 <span style="font-weight: 400;">抵抗器 4.7kΩ 1/10W</span></h2>
+  <table class="sub">
+    <thead><tr><th class="num">入数</th><th class="num">総在庫(個)</th><th class="num">発注残(個)</th><th class="num">在庫(個)</th>
+      <th class="num">最低在庫(個)</th><th class="num">不足(個)</th><th class="num">必要ケース</th></tr></thead>
+    <tbody><tr><td class="num">2,500</td><td class="num">7,500</td>
+      <td class="num">7,500</td><td class="num">0</td>
+      <td class="num">7,500</td><td class="num">0</td>
+      <td class="num">0</td></tr></tbody>
+  </table>
+  
+  <table class="sub">
+    <thead><tr><th>選択</th><th>仕入先</th><th>通貨</th><th class="num">ケース単価</th><th class="num">円換算</th>
+      <th class="num">リードタイム</th><th class="num">最低発注数</th></tr></thead>
+    <tbody>
+    
+      <tr class="choice">
+        <td><input type="radio" name="sup_P0004" value="7" data-qty="2" data-min="2" data-date="2026-12-23" data-currency="JPY" data-prices="[[&quot;2026-04-01&quot;, 1822.48]]" tabindex="-1"></td>
+        <td>SUP004 見本仕入先04 株式会社</td><td>JPY</td>
+        <td class="num price">¥1,822.48</td><td class="num yen">¥1,822.48</td>
+        <td class="num">5 日</td><td class="num">2</td>
+      </tr>
+    
+    </tbody>
+  </table>
+  <div class="field-msg error" data-field="sup"></div>
+  <div class="cellrow">
+    <span>発注数(ケース)</span>
+    <input data-int="" inputmode="numeric" class="num qty" style="width: 8ch" autocomplete="off" tabindex="-1">
+    <span class="field-msg error" data-field="qty"></span>
+  </div>
+  <div class="cellrow">
+    <span>希望納期</span>
+    <input type="date" class="date" style="width: 18ch" tabindex="-1">
+    <span class="field-msg error" data-field="date"></span>
+  </div>
+  <div class="actions">
+    <button type="button" class="unplan" hidden="" tabindex="-1">予定から外す</button>
+    <span class="spacer"></span>
+    <button type="button" class="primary plan" tabindex="-1">発注予定へ</button>
+  </div>
+  
+</dialog>
+
+<dialog class="card popup cand" data-part="P0005">
+  <button type="button" class="close" title="閉じる">×</button>
+  <h2>P0005 <span style="font-weight: 400;">抵抗器 47kΩ 1/8W</span></h2>
+  <table class="sub">
+    <thead><tr><th class="num">入数</th><th class="num">総在庫(個)</th><th class="num">発注残(個)</th><th class="num">在庫(個)</th>
+      <th class="num">最低在庫(個)</th><th class="num">不足(個)</th><th class="num">必要ケース</th></tr></thead>
+    <tbody><tr><td class="num">5,000</td><td class="num">100,778</td>
+      <td class="num">35,000</td><td class="num">65,778</td>
+      <td class="num">15,000</td><td class="num">0</td>
+      <td class="num">0</td></tr></tbody>
+  </table>
+  
+  <table class="sub">
+    <thead><tr><th>選択</th><th>仕入先</th><th>通貨</th><th class="num">ケース単価</th><th class="num">円換算</th>
+      <th class="num">リードタイム</th><th class="num">最低発注数</th></tr></thead>
+    <tbody>
+    
+      <tr class="choice">
+        <td><input type="radio" name="sup_P0005" value="8" data-qty="2" data-min="2" data-date="2026-12-25" data-currency="JPY" data-prices="[[&quot;2026-04-01&quot;, 10630.09], [&quot;2026-11-01&quot;, 10948.99]]" tabindex="-1"></td>
+        <td>SUP005 見本仕入先05 株式会社</td><td>JPY</td>
+        <td class="num price">¥10,948.99</td><td class="num yen">¥10,948.99</td>
+        <td class="num">7 日</td><td class="num">2</td>
+      </tr>
+    
+      <tr class="choice">
+        <td><input type="radio" name="sup_P0005" value="9" data-qty="3" data-min="3" data-date="2027-01-01" data-currency="JPY" data-prices="[[&quot;2026-04-01&quot;, 16046.95]]" tabindex="-1"></td>
+        <td>SUP011 見本仕入先11 株式会社</td><td>JPY</td>
+        <td class="num price">¥16,046.95</td><td class="num yen">¥16,046.95</td>
+        <td class="num">14 日</td><td class="num">3</td>
+      </tr>
+    
+    </tbody>
+  </table>
+  <div class="field-msg error" data-field="sup"></div>
+  <div class="cellrow">
+    <span>発注数(ケース)</span>
+    <input data-int="" inputmode="numeric" class="num qty" style="width: 8ch" autocomplete="off" tabindex="-1">
+    <span class="field-msg error" data-field="qty"></span>
+  </div>
+  <div class="cellrow">
+    <span>希望納期</span>
+    <input type="date" class="date" style="width: 18ch" tabindex="-1">
+    <span class="field-msg error" data-field="date"></span>
+  </div>
+  <div class="actions">
+    <button type="button" class="unplan" hidden="" tabindex="-1">予定から外す</button>
+    <span class="spacer"></span>
+    <button type="button" class="primary plan" tabindex="-1">発注予定へ</button>
+  </div>
+  
+</dialog>
+
+<dialog class="card popup cand" data-part="P0006">
+  <button type="button" class="close" title="閉じる">×</button>
+  <h2>P0006 <span style="font-weight: 400;">コンデンサ 0.1uF 50V</span></h2>
+  <table class="sub">
+    <thead><tr><th class="num">入数</th><th class="num">総在庫(個)</th><th class="num">発注残(個)</th><th class="num">在庫(個)</th>
+      <th class="num">最低在庫(個)</th><th class="num">不足(個)</th><th class="num">必要ケース</th></tr></thead>
+    <tbody><tr><td class="num">100</td><td class="num">700</td>
+      <td class="num">700</td><td class="num">0</td>
+      <td class="num">100</td><td class="num">0</td>
+      <td class="num">0</td></tr></tbody>
+  </table>
+  
+  <table class="sub">
+    <thead><tr><th>選択</th><th>仕入先</th><th>通貨</th><th class="num">ケース単価</th><th class="num">円換算</th>
+      <th class="num">リードタイム</th><th class="num">最低発注数</th></tr></thead>
+    <tbody>
+    
+      <tr class="choice">
+        <td><input type="radio" name="sup_P0006" value="10" data-qty="3" data-min="3" data-date="2027-01-01" data-currency="USD" data-prices="[[&quot;2026-04-01&quot;, 118.4589], [&quot;2026-11-01&quot;, 125.5664]]" tabindex="-1"></td>
+        <td>SUP006 Sample Supplier 06</td><td>USD</td>
+        <td class="num price">$125.5664</td><td class="num yen">¥19,117.48</td>
+        <td class="num">14 日</td><td class="num">3</td>
+      </tr>
+    
+      <tr class="choice">
+        <td><input type="radio" name="sup_P0006" value="11" data-qty="4" data-min="4" data-date="2027-01-08" data-currency="USD" data-prices="[[&quot;2026-04-01&quot;, 110.7629], [&quot;2026-11-01&quot;, 112.9782]]" tabindex="-1"></td>
+        <td>SUP012 Sample Supplier 12</td><td>USD</td>
+        <td class="num price">$112.9782</td><td class="num yen">¥17,200.93</td>
+        <td class="num">21 日</td><td class="num">4</td>
+      </tr>
+    
+    </tbody>
+  </table>
+  <div class="field-msg error" data-field="sup"></div>
+  <div class="cellrow">
+    <span>発注数(ケース)</span>
+    <input data-int="" inputmode="numeric" class="num qty" style="width: 8ch" autocomplete="off" tabindex="-1">
+    <span class="field-msg error" data-field="qty"></span>
+  </div>
+  <div class="cellrow">
+    <span>希望納期</span>
+    <input type="date" class="date" style="width: 18ch" tabindex="-1">
+    <span class="field-msg error" data-field="date"></span>
+  </div>
+  <div class="actions">
+    <button type="button" class="unplan" hidden="" tabindex="-1">予定から外す</button>
+    <span class="spacer"></span>
+    <button type="button" class="primary plan" tabindex="-1">発注予定へ</button>
+  </div>
+  
+</dialog>
+
+<dialog class="card popup cand" data-part="P0007">
+  <button type="button" class="close" title="閉じる">×</button>
+  <h2>P0007 <span style="font-weight: 400;">コンデンサ 10uF 16V</span></h2>
+  <table class="sub">
+    <thead><tr><th class="num">入数</th><th class="num">総在庫(個)</th><th class="num">発注残(個)</th><th class="num">在庫(個)</th>
+      <th class="num">最低在庫(個)</th><th class="num">不足(個)</th><th class="num">必要ケース</th></tr></thead>
+    <tbody><tr><td class="num">500</td><td class="num">4,500</td>
+      <td class="num">4,500</td><td class="num">0</td>
+      <td class="num">1,000</td><td class="num">0</td>
+      <td class="num">0</td></tr></tbody>
+  </table>
+  
+  <table class="sub">
+    <thead><tr><th>選択</th><th>仕入先</th><th>通貨</th><th class="num">ケース単価</th><th class="num">円換算</th>
+      <th class="num">リードタイム</th><th class="num">最低発注数</th></tr></thead>
+    <tbody>
+    
+      <tr class="choice">
+        <td><input type="radio" name="sup_P0007" value="12" data-qty="3" data-min="3" data-date="2027-01-01" data-currency="JPY" data-prices="[[&quot;2026-04-01&quot;, 22738.0]]" tabindex="-1"></td>
+        <td>SUP007 見本仕入先07 株式会社</td><td>JPY</td>
+        <td class="num price">¥22,738.00</td><td class="num yen">¥22,738.00</td>
+        <td class="num">14 日</td><td class="num">3</td>
+      </tr>
+    
+      <tr class="choice">
+        <td><input type="radio" name="sup_P0007" value="13" data-qty="1" data-min="1" data-date="2027-01-01" data-currency="JPY" data-prices="[[&quot;2026-04-01&quot;, 28805.28]]" tabindex="-1"></td>
+        <td>SUP017 見本仕入先17 株式会社</td><td>JPY</td>
+        <td class="num price">¥28,805.28</td><td class="num yen">¥28,805.28</td>
+        <td class="num">14 日</td><td class="num">1</td>
+      </tr>
+    
+    </tbody>
+  </table>
+  <div class="field-msg error" data-field="sup"></div>
+  <div class="cellrow">
+    <span>発注数(ケース)</span>
+    <input data-int="" inputmode="numeric" class="num qty" style="width: 8ch" autocomplete="off" tabindex="-1">
+    <span class="field-msg error" data-field="qty"></span>
+  </div>
+  <div class="cellrow">
+    <span>希望納期</span>
+    <input type="date" class="date" style="width: 18ch" tabindex="-1">
+    <span class="field-msg error" data-field="date"></span>
+  </div>
+  <div class="actions">
+    <button type="button" class="unplan" hidden="" tabindex="-1">予定から外す</button>
+    <span class="spacer"></span>
+    <button type="button" class="primary plan" tabindex="-1">発注予定へ</button>
+  </div>
+  
+</dialog>
+
+<dialog class="card popup cand" data-part="P0008">
+  <button type="button" class="close" title="閉じる">×</button>
+  <h2>P0008 <span style="font-weight: 400;">コンデンサ 100pF 50V</span></h2>
+  <table class="sub">
+    <thead><tr><th class="num">入数</th><th class="num">総在庫(個)</th><th class="num">発注残(個)</th><th class="num">在庫(個)</th>
+      <th class="num">最低在庫(個)</th><th class="num">不足(個)</th><th class="num">必要ケース</th></tr></thead>
+    <tbody><tr><td class="num">2,500</td><td class="num">5,000</td>
+      <td class="num">5,000</td><td class="num">0</td>
+      <td class="num">2,500</td><td class="num">0</td>
+      <td class="num">0</td></tr></tbody>
+  </table>
+  
+  <table class="sub">
+    <thead><tr><th>選択</th><th>仕入先</th><th>通貨</th><th class="num">ケース単価</th><th class="num">円換算</th>
+      <th class="num">リードタイム</th><th class="num">最低発注数</th></tr></thead>
+    <tbody>
+    
+      <tr class="choice">
+        <td><input type="radio" name="sup_P0008" value="14" data-qty="2" data-min="2" data-date="2026-12-23" data-currency="JPY" data-prices="[[&quot;2026-04-01&quot;, 17689.69]]" tabindex="-1"></td>
+        <td>SUP008 見本仕入先08 株式会社</td><td>JPY</td>
+        <td class="num price">¥17,689.69</td><td class="num yen">¥17,689.69</td>
+        <td class="num">5 日</td><td class="num">2</td>
+      </tr>
+    
+      <tr class="choice">
+        <td><input type="radio" name="sup_P0008" value="15" data-qty="2" data-min="2" data-date="2026-12-21" data-currency="JPY" data-prices="[[&quot;2026-04-01&quot;, 4268.21]]" tabindex="-1"></td>
+        <td>SUP029 見本仕入先29 株式会社</td><td>JPY</td>
+        <td class="num price">¥4,268.21</td><td class="num yen">¥4,268.21</td>
+        <td class="num">3 日</td><td class="num">2</td>
+      </tr>
+    
+    </tbody>
+  </table>
+  <div class="field-msg error" data-field="sup"></div>
+  <div class="cellrow">
+    <span>発注数(ケース)</span>
+    <input data-int="" inputmode="numeric" class="num qty" style="width: 8ch" autocomplete="off" tabindex="-1">
+    <span class="field-msg error" data-field="qty"></span>
+  </div>
+  <div class="cellrow">
+    <span>希望納期</span>
+    <input type="date" class="date" style="width: 18ch" tabindex="-1">
+    <span class="field-msg error" data-field="date"></span>
+  </div>
+  <div class="actions">
+    <button type="button" class="unplan" hidden="" tabindex="-1">予定から外す</button>
+    <span class="spacer"></span>
+    <button type="button" class="primary plan" tabindex="-1">発注予定へ</button>
+  </div>
+  
+</dialog>
+
+<dialog class="card popup cand" data-part="P0009">
+  <button type="button" class="close" title="閉じる">×</button>
+  <h2>P0009 <span style="font-weight: 400;">コンデンサ 1uF 25V</span></h2>
+  <table class="sub">
+    <thead><tr><th class="num">入数</th><th class="num">総在庫(個)</th><th class="num">発注残(個)</th><th class="num">在庫(個)</th>
+      <th class="num">最低在庫(個)</th><th class="num">不足(個)</th><th class="num">必要ケース</th></tr></thead>
+    <tbody><tr><td class="num">2,500</td><td class="num">33,239</td>
+      <td class="num">17,500</td><td class="num">15,739</td>
+      <td class="num">5,000</td><td class="num">0</td>
+      <td class="num">0</td></tr></tbody>
+  </table>
+  
+  <table class="sub">
+    <thead><tr><th>選択</th><th>仕入先</th><th>通貨</th><th class="num">ケース単価</th><th class="num">円換算</th>
+      <th class="num">リードタイム</th><th class="num">最低発注数</th></tr></thead>
+    <tbody>
+    
+      <tr class="choice">
+        <td><input type="radio" name="sup_P0009" value="17" data-qty="4" data-min="4" data-date="2026-12-21" data-currency="JPY" data-prices="[[&quot;2026-04-01&quot;, 4964.47], [&quot;2026-11-01&quot;, 5113.4]]" tabindex="-1"></td>
+        <td>SUP004 見本仕入先04 株式会社</td><td>JPY</td>
+        <td class="num price">¥5,113.40</td><td class="num yen">¥5,113.40</td>
+        <td class="num">3 日</td><td class="num">4</td>
+      </tr>
+    
+      <tr class="choice">
+        <td><input type="radio" name="sup_P0009" value="16" data-qty="3" data-min="3" data-date="2027-01-08" data-currency="USD" data-prices="[[&quot;2026-04-01&quot;, 101.8553], [&quot;2026-11-01&quot;, 106.9481]]" tabindex="-1"></td>
+        <td>SUP009 Sample Supplier 09</td><td>USD</td>
+        <td class="num price">$106.9481</td><td class="num yen">¥16,282.85</td>
+        <td class="num">21 日</td><td class="num">3</td>
+      </tr>
+    
+    </tbody>
+  </table>
+  <div class="field-msg error" data-field="sup"></div>
+  <div class="cellrow">
+    <span>発注数(ケース)</span>
+    <input data-int="" inputmode="numeric" class="num qty" style="width: 8ch" autocomplete="off" tabindex="-1">
+    <span class="field-msg error" data-field="qty"></span>
+  </div>
+  <div class="cellrow">
+    <span>希望納期</span>
+    <input type="date" class="date" style="width: 18ch" tabindex="-1">
+    <span class="field-msg error" data-field="date"></span>
+  </div>
+  <div class="actions">
+    <button type="button" class="unplan" hidden="" tabindex="-1">予定から外す</button>
+    <span class="spacer"></span>
+    <button type="button" class="primary plan" tabindex="-1">発注予定へ</button>
+  </div>
+  
+</dialog>
+
+<dialog class="card popup cand" data-part="P0010">
+  <button type="button" class="close" title="閉じる">×</button>
+  <h2>P0010 <span style="font-weight: 400;">コンデンサ 220uF 35V</span></h2>
+  <table class="sub">
+    <thead><tr><th class="num">入数</th><th class="num">総在庫(個)</th><th class="num">発注残(個)</th><th class="num">在庫(個)</th>
+      <th class="num">最低在庫(個)</th><th class="num">不足(個)</th><th class="num">必要ケース</th></tr></thead>
+    <tbody><tr><td class="num">1,000</td><td class="num">3,000</td>
+      <td class="num">3,000</td><td class="num">0</td>
+      <td class="num">3,000</td><td class="num">0</td>
+      <td class="num">0</td></tr></tbody>
+  </table>
+  
+  <table class="sub">
+    <thead><tr><th>選択</th><th>仕入先</th><th>通貨</th><th class="num">ケース単価</th><th class="num">円換算</th>
+      <th class="num">リードタイム</th><th class="num">最低発注数</th></tr></thead>
+    <tbody>
+    
+      <tr class="choice">
+        <td><input type="radio" name="sup_P0010" value="18" data-qty="1" data-min="1" data-date="2026-12-21" data-currency="JPY" data-prices="[[&quot;2026-04-01&quot;, 25618.15]]" tabindex="-1"></td>
+        <td>SUP010 見本仕入先10 株式会社</td><td>JPY</td>
+        <td class="num price">¥25,618.15</td><td class="num yen">¥25,618.15</td>
+        <td class="num">3 日</td><td class="num">1</td>
+      </tr>
+    
+      <tr class="choice">
+        <td><input type="radio" name="sup_P0010" value="19" data-qty="3" data-min="3" data-date="2026-12-21" data-currency="JPY" data-prices="[[&quot;2026-04-01&quot;, 15362.1], [&quot;2026-11-01&quot;, 15976.58]]" tabindex="-1"></td>
+        <td>SUP013 見本仕入先13 株式会社</td><td>JPY</td>
+        <td class="num price">¥15,976.58</td><td class="num yen">¥15,976.58</td>
+        <td class="num">3 日</td><td class="num">3</td>
+      </tr>
+    
+    </tbody>
+  </table>
+  <div class="field-msg error" data-field="sup"></div>
+  <div class="cellrow">
+    <span>発注数(ケース)</span>
+    <input data-int="" inputmode="numeric" class="num qty" style="width: 8ch" autocomplete="off" tabindex="-1">
+    <span class="field-msg error" data-field="qty"></span>
+  </div>
+  <div class="cellrow">
+    <span>希望納期</span>
+    <input type="date" class="date" style="width: 18ch" tabindex="-1">
+    <span class="field-msg error" data-field="date"></span>
+  </div>
+  <div class="actions">
+    <button type="button" class="unplan" hidden="" tabindex="-1">予定から外す</button>
+    <span class="spacer"></span>
+    <button type="button" class="primary plan" tabindex="-1">発注予定へ</button>
+  </div>
+  
+</dialog>
+
+<dialog class="card popup cand" data-part="P0011">
+  <button type="button" class="close" title="閉じる">×</button>
+  <h2>P0011 <span style="font-weight: 400;">ダイオード 1N4148</span></h2>
+  <table class="sub">
+    <thead><tr><th class="num">入数</th><th class="num">総在庫(個)</th><th class="num">発注残(個)</th><th class="num">在庫(個)</th>
+      <th class="num">最低在庫(個)</th><th class="num">不足(個)</th><th class="num">必要ケース</th></tr></thead>
+    <tbody><tr><td class="num">100</td><td class="num">1,445</td>
+      <td class="num">0</td><td class="num">1,445</td>
+      <td class="num">300</td><td class="num">0</td>
+      <td class="num">0</td></tr></tbody>
+  </table>
+  
+  <table class="sub">
+    <thead><tr><th>選択</th><th>仕入先</th><th>通貨</th><th class="num">ケース単価</th><th class="num">円換算</th>
+      <th class="num">リードタイム</th><th class="num">最低発注数</th></tr></thead>
+    <tbody>
+    
+      <tr class="choice">
+        <td><input type="radio" name="sup_P0011" value="21" data-qty="4" data-min="4" data-date="2027-01-01" data-currency="USD" data-prices="[[&quot;2026-04-01&quot;, 127.9446], [&quot;2026-11-01&quot;, 124.1063]]" tabindex="-1"></td>
+        <td>SUP009 Sample Supplier 09</td><td>USD</td>
+        <td class="num price">$124.1063</td><td class="num yen">¥18,895.18</td>
+        <td class="num">14 日</td><td class="num">4</td>
+      </tr>
+    
+      <tr class="choice">
+        <td><input type="radio" name="sup_P0011" value="20" data-qty="2" data-min="2" data-date="2026-12-25" data-currency="JPY" data-prices="[[&quot;2026-04-01&quot;, 25484.56], [&quot;2026-11-01&quot;, 27013.63]]" tabindex="-1"></td>
+        <td>SUP011 見本仕入先11 株式会社</td><td>JPY</td>
+        <td class="num price">¥27,013.63</td><td class="num yen">¥27,013.63</td>
+        <td class="num">7 日</td><td class="num">2</td>
+      </tr>
+    
+    </tbody>
+  </table>
+  <div class="field-msg error" data-field="sup"></div>
+  <div class="cellrow">
+    <span>発注数(ケース)</span>
+    <input data-int="" inputmode="numeric" class="num qty" style="width: 8ch" autocomplete="off" tabindex="-1">
+    <span class="field-msg error" data-field="qty"></span>
+  </div>
+  <div class="cellrow">
+    <span>希望納期</span>
+    <input type="date" class="date" style="width: 18ch" tabindex="-1">
+    <span class="field-msg error" data-field="date"></span>
+  </div>
+  <div class="actions">
+    <button type="button" class="unplan" hidden="" tabindex="-1">予定から外す</button>
+    <span class="spacer"></span>
+    <button type="button" class="primary plan" tabindex="-1">発注予定へ</button>
+  </div>
+  
+</dialog>
+
+<dialog class="card popup cand" data-part="P0012">
+  <button type="button" class="close" title="閉じる">×</button>
+  <h2>P0012 <span style="font-weight: 400;">ダイオード 1N4007</span></h2>
+  <table class="sub">
+    <thead><tr><th class="num">入数</th><th class="num">総在庫(個)</th><th class="num">発注残(個)</th><th class="num">在庫(個)</th>
+      <th class="num">最低在庫(個)</th><th class="num">不足(個)</th><th class="num">必要ケース</th></tr></thead>
+    <tbody><tr><td class="num">2,500</td><td class="num">0</td>
+      <td class="num">0</td><td class="num">0</td>
+      <td class="num">7,500</td><td class="num low">7,500</td>
+      <td class="num">3</td></tr></tbody>
+  </table>
+  
+  <table class="sub">
+    <thead><tr><th>選択</th><th>仕入先</th><th>通貨</th><th class="num">ケース単価</th><th class="num">円換算</th>
+      <th class="num">リードタイム</th><th class="num">最低発注数</th></tr></thead>
+    <tbody>
+    
+      <tr class="choice">
+        <td><input type="radio" name="sup_P0012" value="22" data-qty="3" data-min="1" data-date="2027-01-01" data-currency="USD" data-prices="[[&quot;2026-04-01&quot;, 83.8235]]" tabindex="-1"></td>
+        <td>SUP012 Sample Supplier 12</td><td>USD</td>
+        <td class="num price">$83.8235</td><td class="num yen">¥12,762.13</td>
+        <td class="num">14 日</td><td class="num">1</td>
+      </tr>
+    
+      <tr class="choice">
+        <td><input type="radio" name="sup_P0012" value="23" data-qty="3" data-min="3" data-date="2026-12-21" data-currency="JPY" data-prices="[[&quot;2026-04-01&quot;, 23192.46], [&quot;2026-11-01&quot;, 24584.01]]" tabindex="-1"></td>
+        <td>SUP023 見本仕入先23 株式会社</td><td>JPY</td>
+        <td class="num price">¥24,584.01</td><td class="num yen">¥24,584.01</td>
+        <td class="num">3 日</td><td class="num">3</td>
+      </tr>
+    
+    </tbody>
+  </table>
+  <div class="field-msg error" data-field="sup"></div>
+  <div class="cellrow">
+    <span>発注数(ケース)</span>
+    <input data-int="" inputmode="numeric" class="num qty" style="width: 8ch" autocomplete="off" tabindex="-1">
+    <span class="field-msg error" data-field="qty"></span>
+  </div>
+  <div class="cellrow">
+    <span>希望納期</span>
+    <input type="date" class="date" style="width: 18ch" tabindex="-1">
+    <span class="field-msg error" data-field="date"></span>
+  </div>
+  <div class="actions">
+    <button type="button" class="unplan" hidden="" tabindex="-1">予定から外す</button>
+    <span class="spacer"></span>
+    <button type="button" class="primary plan" tabindex="-1">発注予定へ</button>
+  </div>
+  
+</dialog>
+
+<dialog class="card popup cand" data-part="P0013">
+  <button type="button" class="close" title="閉じる">×</button>
+  <h2>P0013 <span style="font-weight: 400;">ダイオード SS14</span></h2>
+  <table class="sub">
+    <thead><tr><th class="num">入数</th><th class="num">総在庫(個)</th><th class="num">発注残(個)</th><th class="num">在庫(個)</th>
+      <th class="num">最低在庫(個)</th><th class="num">不足(個)</th><th class="num">必要ケース</th></tr></thead>
+    <tbody><tr><td class="num">2,500</td><td class="num">0</td>
+      <td class="num">0</td><td class="num">0</td>
+      <td class="num">5,000</td><td class="num low">5,000</td>
+      <td class="num">2</td></tr></tbody>
+  </table>
+  
+  <table class="sub">
+    <thead><tr><th>選択</th><th>仕入先</th><th>通貨</th><th class="num">ケース単価</th><th class="num">円換算</th>
+      <th class="num">リードタイム</th><th class="num">最低発注数</th></tr></thead>
+    <tbody>
+    
+      <tr class="choice">
+        <td><input type="radio" name="sup_P0013" value="24" data-qty="2" data-min="2" data-date="2027-01-01" data-currency="JPY" data-prices="[[&quot;2026-04-01&quot;, 12535.37], [&quot;2026-11-01&quot;, 12911.43]]" tabindex="-1"></td>
+        <td>SUP013 見本仕入先13 株式会社</td><td>JPY</td>
+        <td class="num price">¥12,911.43</td><td class="num yen">¥12,911.43</td>
+        <td class="num">14 日</td><td class="num">2</td>
+      </tr>
+    
+      <tr class="choice">
+        <td><input type="radio" name="sup_P0013" value="25" data-qty="3" data-min="3" data-date="2026-12-23" data-currency="JPY" data-prices="[[&quot;2026-04-01&quot;, 12501.34], [&quot;2026-11-01&quot;, 12126.3]]" tabindex="-1"></td>
+        <td>SUP025 見本仕入先25 株式会社</td><td>JPY</td>
+        <td class="num price">¥12,126.30</td><td class="num yen">¥12,126.30</td>
+        <td class="num">5 日</td><td class="num">3</td>
+      </tr>
+    
+    </tbody>
+  </table>
+  <div class="field-msg error" data-field="sup"></div>
+  <div class="cellrow">
+    <span>発注数(ケース)</span>
+    <input data-int="" inputmode="numeric" class="num qty" style="width: 8ch" autocomplete="off" tabindex="-1">
+    <span class="field-msg error" data-field="qty"></span>
+  </div>
+  <div class="cellrow">
+    <span>希望納期</span>
+    <input type="date" class="date" style="width: 18ch" tabindex="-1">
+    <span class="field-msg error" data-field="date"></span>
+  </div>
+  <div class="actions">
+    <button type="button" class="unplan" hidden="" tabindex="-1">予定から外す</button>
+    <span class="spacer"></span>
+    <button type="button" class="primary plan" tabindex="-1">発注予定へ</button>
+  </div>
+  
+</dialog>
+
+<dialog class="card popup cand" data-part="P0014">
+  <button type="button" class="close" title="閉じる">×</button>
+  <h2>P0014 <span style="font-weight: 400;">ダイオード BAT54</span></h2>
+  <table class="sub">
+    <thead><tr><th class="num">入数</th><th class="num">総在庫(個)</th><th class="num">発注残(個)</th><th class="num">在庫(個)</th>
+      <th class="num">最低在庫(個)</th><th class="num">不足(個)</th><th class="num">必要ケース</th></tr></thead>
+    <tbody><tr><td class="num">1,000</td><td class="num">1,000</td>
+      <td class="num">1,000</td><td class="num">0</td>
+      <td class="num">2,000</td><td class="num low">1,000</td>
+      <td class="num">1</td></tr></tbody>
+  </table>
+  
+  <table class="sub">
+    <thead><tr><th>選択</th><th>仕入先</th><th>通貨</th><th class="num">ケース単価</th><th class="num">円換算</th>
+      <th class="num">リードタイム</th><th class="num">最低発注数</th></tr></thead>
+    <tbody>
+    
+      <tr class="choice">
+        <td><input type="radio" name="sup_P0014" value="28" data-qty="1" data-min="1" data-date="2026-12-21" data-currency="JPY" data-prices="[[&quot;2026-04-01&quot;, 26110.15], [&quot;2026-11-01&quot;, 25849.05]]" tabindex="-1"></td>
+        <td>SUP002 見本仕入先02 株式会社</td><td>JPY</td>
+        <td class="num price">¥25,849.05</td><td class="num yen">¥25,849.05</td>
+        <td class="num">3 日</td><td class="num">1</td>
+      </tr>
+    
+      <tr class="choice">
+        <td><input type="radio" name="sup_P0014" value="27" data-qty="1" data-min="1" data-date="2026-12-25" data-currency="JPY" data-prices="[[&quot;2026-04-01&quot;, 4047.63], [&quot;2026-11-01&quot;, 4250.01]]" tabindex="-1"></td>
+        <td>SUP004 見本仕入先04 株式会社</td><td>JPY</td>
+        <td class="num price">¥4,250.01</td><td class="num yen">¥4,250.01</td>
+        <td class="num">7 日</td><td class="num">1</td>
+      </tr>
+    
+      <tr class="choice">
+        <td><input type="radio" name="sup_P0014" value="26" data-qty="2" data-min="2" data-date="2026-12-25" data-currency="JPY" data-prices="[[&quot;2026-04-01&quot;, 8673.3], [&quot;2026-11-01&quot;, 9193.7]]" tabindex="-1"></td>
+        <td>SUP014 見本仕入先14 株式会社</td><td>JPY</td>
+        <td class="num price">¥9,193.70</td><td class="num yen">¥9,193.70</td>
+        <td class="num">7 日</td><td class="num">2</td>
+      </tr>
+    
+    </tbody>
+  </table>
+  <div class="field-msg error" data-field="sup"></div>
+  <div class="cellrow">
+    <span>発注数(ケース)</span>
+    <input data-int="" inputmode="numeric" class="num qty" style="width: 8ch" autocomplete="off" tabindex="-1">
+    <span class="field-msg error" data-field="qty"></span>
+  </div>
+  <div class="cellrow">
+    <span>希望納期</span>
+    <input type="date" class="date" style="width: 18ch" tabindex="-1">
+    <span class="field-msg error" data-field="date"></span>
+  </div>
+  <div class="actions">
+    <button type="button" class="unplan" hidden="" tabindex="-1">予定から外す</button>
+    <span class="spacer"></span>
+    <button type="button" class="primary plan" tabindex="-1">発注予定へ</button>
+  </div>
+  
+</dialog>
+
+<dialog class="card popup cand" data-part="P0015">
+  <button type="button" class="close" title="閉じる">×</button>
+  <h2>P0015 <span style="font-weight: 400;">ダイオード 1SS355</span></h2>
+  <table class="sub">
+    <thead><tr><th class="num">入数</th><th class="num">総在庫(個)</th><th class="num">発注残(個)</th><th class="num">在庫(個)</th>
+      <th class="num">最低在庫(個)</th><th class="num">不足(個)</th><th class="num">必要ケース</th></tr></thead>
+    <tbody><tr><td class="num">1,000</td><td class="num">0</td>
+      <td class="num">0</td><td class="num">0</td>
+      <td class="num">3,000</td><td class="num low">3,000</td>
+      <td class="num">3</td></tr></tbody>
+  </table>
+  
+  <table class="sub">
+    <thead><tr><th>選択</th><th>仕入先</th><th>通貨</th><th class="num">ケース単価</th><th class="num">円換算</th>
+      <th class="num">リードタイム</th><th class="num">最低発注数</th></tr></thead>
+    <tbody>
+    
+      <tr class="choice">
+        <td><input type="radio" name="sup_P0015" value="31" data-qty="4" data-min="4" data-date="2026-12-21" data-currency="JPY" data-prices="[[&quot;2026-04-01&quot;, 4231.38]]" tabindex="-1"></td>
+        <td>SUP013 見本仕入先13 株式会社</td><td>JPY</td>
+        <td class="num price">¥4,231.38</td><td class="num yen">¥4,231.38</td>
+        <td class="num">3 日</td><td class="num">4</td>
+      </tr>
+    
+      <tr class="choice">
+        <td><input type="radio" name="sup_P0015" value="29" data-qty="3" data-min="3" data-date="2027-01-01" data-currency="USD" data-prices="[[&quot;2026-04-01&quot;, 102.1854], [&quot;2026-11-01&quot;, 109.3384]]" tabindex="-1"></td>
+        <td>SUP015 Sample Supplier 15</td><td>USD</td>
+        <td class="num price">$109.3384</td><td class="num yen">¥16,646.77</td>
+        <td class="num">14 日</td><td class="num">3</td>
+      </tr>
+    
+      <tr class="choice">
+        <td><input type="radio" name="sup_P0015" value="30" data-qty="3" data-min="2" data-date="2026-12-21" data-currency="JPY" data-prices="[[&quot;2026-04-01&quot;, 20682.0], [&quot;2026-11-01&quot;, 21302.46]]" tabindex="-1"></td>
+        <td>SUP016 見本仕入先16 株式会社</td><td>JPY</td>
+        <td class="num price">¥21,302.46</td><td class="num yen">¥21,302.46</td>
+        <td class="num">3 日</td><td class="num">2</td>
+      </tr>
+    
+    </tbody>
+  </table>
+  <div class="field-msg error" data-field="sup"></div>
+  <div class="cellrow">
+    <span>発注数(ケース)</span>
+    <input data-int="" inputmode="numeric" class="num qty" style="width: 8ch" autocomplete="off" tabindex="-1">
+    <span class="field-msg error" data-field="qty"></span>
+  </div>
+  <div class="cellrow">
+    <span>希望納期</span>
+    <input type="date" class="date" style="width: 18ch" tabindex="-1">
+    <span class="field-msg error" data-field="date"></span>
+  </div>
+  <div class="actions">
+    <button type="button" class="unplan" hidden="" tabindex="-1">予定から外す</button>
+    <span class="spacer"></span>
+    <button type="button" class="primary plan" tabindex="-1">発注予定へ</button>
+  </div>
+  
+</dialog>
+
+<dialog class="card popup cand" data-part="P0016">
+  <button type="button" class="close" title="閉じる">×</button>
+  <h2>P0016 <span style="font-weight: 400;">トランジスタ 2SC1815</span></h2>
+  <table class="sub">
+    <thead><tr><th class="num">入数</th><th class="num">総在庫(個)</th><th class="num">発注残(個)</th><th class="num">在庫(個)</th>
+      <th class="num">最低在庫(個)</th><th class="num">不足(個)</th><th class="num">必要ケース</th></tr></thead>
+    <tbody><tr><td class="num">100</td><td class="num">500</td>
+      <td class="num">500</td><td class="num">0</td>
+      <td class="num">100</td><td class="num">0</td>
+      <td class="num">0</td></tr></tbody>
+  </table>
+  
+  <table class="sub">
+    <thead><tr><th>選択</th><th>仕入先</th><th>通貨</th><th class="num">ケース単価</th><th class="num">円換算</th>
+      <th class="num">リードタイム</th><th class="num">最低発注数</th></tr></thead>
+    <tbody>
+    
+      <tr class="choice">
+        <td><input type="radio" name="sup_P0016" value="32" data-qty="3" data-min="3" data-date="2026-12-25" data-currency="JPY" data-prices="[[&quot;2026-04-01&quot;, 3199.47]]" tabindex="-1"></td>
+        <td>SUP016 見本仕入先16 株式会社</td><td>JPY</td>
+        <td class="num price">¥3,199.47</td><td class="num yen">¥3,199.47</td>
+        <td class="num">7 日</td><td class="num">3</td>
+      </tr>
+    
+      <tr class="choice">
+        <td><input type="radio" name="sup_P0016" value="33" data-qty="4" data-min="4" data-date="2026-12-25" data-currency="JPY" data-prices="[[&quot;2026-04-01&quot;, 21204.51], [&quot;2026-11-01&quot;, 21628.6]]" tabindex="-1"></td>
+        <td>SUP029 見本仕入先29 株式会社</td><td>JPY</td>
+        <td class="num price">¥21,628.60</td><td class="num yen">¥21,628.60</td>
+        <td class="num">7 日</td><td class="num">4</td>
+      </tr>
+    
+    </tbody>
+  </table>
+  <div class="field-msg error" data-field="sup"></div>
+  <div class="cellrow">
+    <span>発注数(ケース)</span>
+    <input data-int="" inputmode="numeric" class="num qty" style="width: 8ch" autocomplete="off" tabindex="-1">
+    <span class="field-msg error" data-field="qty"></span>
+  </div>
+  <div class="cellrow">
+    <span>希望納期</span>
+    <input type="date" class="date" style="width: 18ch" tabindex="-1">
+    <span class="field-msg error" data-field="date"></span>
+  </div>
+  <div class="actions">
+    <button type="button" class="unplan" hidden="" tabindex="-1">予定から外す</button>
+    <span class="spacer"></span>
+    <button type="button" class="primary plan" tabindex="-1">発注予定へ</button>
+  </div>
+  
+</dialog>
+
+<dialog class="card popup cand" data-part="P0017">
+  <button type="button" class="close" title="閉じる">×</button>
+  <h2>P0017 <span style="font-weight: 400;">トランジスタ 2SA1015</span></h2>
+  <table class="sub">
+    <thead><tr><th class="num">入数</th><th class="num">総在庫(個)</th><th class="num">発注残(個)</th><th class="num">在庫(個)</th>
+      <th class="num">最低在庫(個)</th><th class="num">不足(個)</th><th class="num">必要ケース</th></tr></thead>
+    <tbody><tr><td class="num">5,000</td><td class="num">0</td>
+      <td class="num">0</td><td class="num">0</td>
+      <td class="num">15,000</td><td class="num low">15,000</td>
+      <td class="num">3</td></tr></tbody>
+  </table>
+  
+  <table class="sub">
+    <thead><tr><th>選択</th><th>仕入先</th><th>通貨</th><th class="num">ケース単価</th><th class="num">円換算</th>
+      <th class="num">リードタイム</th><th class="num">最低発注数</th></tr></thead>
+    <tbody>
+    
+      <tr class="choice">
+        <td><input type="radio" name="sup_P0017" value="34" data-qty="3" data-min="1" data-date="2026-12-21" data-currency="JPY" data-prices="[[&quot;2026-04-01&quot;, 12486.09], [&quot;2026-11-01&quot;, 13235.26]]" tabindex="-1"></td>
+        <td>SUP017 見本仕入先17 株式会社</td><td>JPY</td>
+        <td class="num price">¥13,235.26</td><td class="num yen">¥13,235.26</td>
+        <td class="num">3 日</td><td class="num">1</td>
+      </tr>
+    
+    </tbody>
+  </table>
+  <div class="field-msg error" data-field="sup"></div>
+  <div class="cellrow">
+    <span>発注数(ケース)</span>
+    <input data-int="" inputmode="numeric" class="num qty" style="width: 8ch" autocomplete="off" tabindex="-1">
+    <span class="field-msg error" data-field="qty"></span>
+  </div>
+  <div class="cellrow">
+    <span>希望納期</span>
+    <input type="date" class="date" style="width: 18ch" tabindex="-1">
+    <span class="field-msg error" data-field="date"></span>
+  </div>
+  <div class="actions">
+    <button type="button" class="unplan" hidden="" tabindex="-1">予定から外す</button>
+    <span class="spacer"></span>
+    <button type="button" class="primary plan" tabindex="-1">発注予定へ</button>
+  </div>
+  
+</dialog>
+
+<dialog class="card popup cand" data-part="P0018">
+  <button type="button" class="close" title="閉じる">×</button>
+  <h2>P0018 <span style="font-weight: 400;">トランジスタ 2N3904</span></h2>
+  <table class="sub">
+    <thead><tr><th class="num">入数</th><th class="num">総在庫(個)</th><th class="num">発注残(個)</th><th class="num">在庫(個)</th>
+      <th class="num">最低在庫(個)</th><th class="num">不足(個)</th><th class="num">必要ケース</th></tr></thead>
+    <tbody><tr><td class="num">500</td><td class="num">3,351</td>
+      <td class="num">0</td><td class="num">3,351</td>
+      <td class="num">500</td><td class="num">0</td>
+      <td class="num">0</td></tr></tbody>
+  </table>
+  
+  <table class="sub">
+    <thead><tr><th>選択</th><th>仕入先</th><th>通貨</th><th class="num">ケース単価</th><th class="num">円換算</th>
+      <th class="num">リードタイム</th><th class="num">最低発注数</th></tr></thead>
+    <tbody>
+    
+      <tr class="choice">
+        <td><input type="radio" name="sup_P0018" value="36" data-qty="1" data-min="1" data-date="2027-01-01" data-currency="USD" data-prices="[[&quot;2026-04-01&quot;, 52.313]]" tabindex="-1"></td>
+        <td>SUP015 Sample Supplier 15</td><td>USD</td>
+        <td class="num price">$52.3130</td><td class="num yen">¥7,964.65</td>
+        <td class="num">14 日</td><td class="num">1</td>
+      </tr>
+    
+      <tr class="choice">
+        <td><input type="radio" name="sup_P0018" value="35" data-qty="2" data-min="2" data-date="2027-01-17" data-currency="USD" data-prices="[[&quot;2026-04-01&quot;, 87.0938]]" tabindex="-1"></td>
+        <td>SUP018 Sample Supplier 18</td><td>USD</td>
+        <td class="num price">$87.0938</td><td class="num yen">¥13,260.03</td>
+        <td class="num">30 日</td><td class="num">2</td>
+      </tr>
+    
+      <tr class="choice">
+        <td><input type="radio" name="sup_P0018" value="37" data-qty="3" data-min="3" data-date="2026-12-21" data-currency="JPY" data-prices="[[&quot;2026-04-01&quot;, 26440.09], [&quot;2026-11-01&quot;, 28290.9]]" tabindex="-1"></td>
+        <td>SUP025 見本仕入先25 株式会社</td><td>JPY</td>
+        <td class="num price">¥28,290.90</td><td class="num yen">¥28,290.90</td>
+        <td class="num">3 日</td><td class="num">3</td>
+      </tr>
+    
+    </tbody>
+  </table>
+  <div class="field-msg error" data-field="sup"></div>
+  <div class="cellrow">
+    <span>発注数(ケース)</span>
+    <input data-int="" inputmode="numeric" class="num qty" style="width: 8ch" autocomplete="off" tabindex="-1">
+    <span class="field-msg error" data-field="qty"></span>
+  </div>
+  <div class="cellrow">
+    <span>希望納期</span>
+    <input type="date" class="date" style="width: 18ch" tabindex="-1">
+    <span class="field-msg error" data-field="date"></span>
+  </div>
+  <div class="actions">
+    <button type="button" class="unplan" hidden="" tabindex="-1">予定から外す</button>
+    <span class="spacer"></span>
+    <button type="button" class="primary plan" tabindex="-1">発注予定へ</button>
+  </div>
+  
+</dialog>
+
+
+</main>
+
+
+
+
+<script src="mihon.js"></script></body></html>
